@@ -6,104 +6,110 @@ export const translations = {
       projects: "PROJECTS",
       awards: "AWARDS",
       contact: "CONTACT",
-      btnContact: "CONTACT.sh"
+      btnContact: "CONTACT.sh",
+      themeLight: "Light mode",
+      themeDark: "Dark mode",
     },
     hero: {
       eyebrow: "System Online",
       title: "TRẦN ANH ĐỨC",
       subtitle: "Intern Backend Developer",
-      subtext: "Building highly scalable backend services and robust system architectures. Specializing in secure API design, database performance optimization, and reliable infrastructure.",
+      subtext:
+        "Building scalable backend services and reliable system architectures. Focused on secure APIs, data performance, and production-ready infrastructure.",
       btnProjects: "View My Projects",
       btnContact: "Get In Touch",
       monitorTitle: "System Overview",
       portBind: "PORT_BIND",
       database: "DATABASE",
       env: "ENV",
-      envValue: "Production"
+      envValue: "Production",
     },
     about: {
-      eyebrow: "01 // PROFILE",
+      eyebrow: "PROFILE",
       title: "About Me",
       bioParagraphs: [
-        "I am a Software Engineering student at HUFLIT University specializing in backend systems and database engineering. I design and build resilient, distributed backend architectures that optimize performance and scale under pressure.",
-        "Leveraging technologies like .NET/ASP.NET Core and Node.js (ExpressJS), I focus on clean code design patterns, modular services, and secure API integrations to build reliable real-world systems.",
-        "My analytical approach and hackathon experience have trained me to solve complex infrastructural problems under strict deadlines, working to construct backend architectures that prioritize uptime, thread safety, and decoupled dependencies."
+        "I am a Software Engineering student at HUFLIT University, focused on backend systems, APIs, and data-driven architecture. I design services that stay readable under growth and stress.",
+        "I work primarily with ASP.NET Core, Node.js, and blockchain tooling when the product needs on-chain trust. Clean boundaries, solid auth, and measurable performance are non-negotiable for me.",
+        "Hackathon pressure taught me to ship under deadlines without sacrificing structure: modular services, explicit contracts, and systems that other developers can maintain.",
       ],
       timelineTitle: "Experience",
       timelineItems: [
         {
-          date: "2026.Q1 — 2026.Q2",
-          title: "Cinema Management System",
-          desc: "Independent Project: Architected decoupled backend with 30+ RESTful APIs using ASP.NET Core & MS SQL."
+          date: "2026.Q1 - 2026.Q2",
+          title: "Galaxiad Cinema Core",
+          desc: "Full-stack cinema platform: ASP.NET Core 8, React, SQL Server, Redis, AI service (FastAPI + LangChain), real-time seat locking and multi-role ops.",
         },
         {
           date: "2025.Q4",
-          title: "Drug Traceability dApp",
-          desc: "Pione Hackathon 2025: Co-developed DDD backend and integrated smart contract event listeners via Hardhat."
+          title: "Drug Traceability Contracts",
+          desc: "Pione Hackathon 2025: Solidity smart contracts (ERC-1155 + RBAC) on Hardhat, deployable to Pione Zero Chain and Sepolia.",
         },
         {
-          date: "2023 — 2027",
+          date: "2023 - 2027",
           title: "Software Engineering Major",
-          desc: "HUFLIT University: Core focus on Data Structures, OOP, Algorithms, and DBMS."
-        }
+          desc: "HUFLIT University: Data Structures, OOP, Algorithms, and DBMS.",
+        },
       ],
       interestsTitle: "Interests & Inspirations",
-      interestsDesc: "Astrophysics & Cosmology — Fascinated by gravity, general relativity, and orbital mechanics. This passion for understanding complex, large-scale systems translates directly into my work as a backend engineer, where I design structured, deterministic, and highly resilient distributed systems."
+      interestsDesc:
+        "Astrophysics and cosmology. Studying large-scale, deterministic systems trains the same mindset I use when designing resilient distributed backends.",
     },
     skills: {
-      eyebrow: "02 // EXPERTISE",
+      eyebrow: "EXPERTISE",
       title: "Skills & Technologies",
       groups: {
         languages: "Programming Languages",
         frameworks: "Frameworks & ORMs",
-        databases: "Databases",
+        databases: "Databases & Cache",
         tools: "Tools & Architectures",
-        spoken: "Spoken Languages"
+        spoken: "Spoken Languages",
       },
       spokenItems: [
         { name: "Vietnamese (Native)", level: 100 },
-        { name: "English (Professional)", level: 75 }
-      ]
+        { name: "English (Professional)", level: 75 },
+      ],
     },
     projects: {
-      eyebrow: "03 // PROJECTS",
+      eyebrow: "PROJECTS",
       title: "Featured Projects",
-      badgeSolo: "Independent Developer",
+      badgeSolo: "Independent Project",
       badgeHackathon: "3rd Place - Pione Hackathon 2025",
       repoLink: "Repository",
+      contractLink: "Smart Contracts",
       liveLink: "Live Demo",
       videoLink: "Demo Video",
       items: {
         cinema: {
-          title: "CINEMA MANAGEMENT SYSTEM",
-          role: "Backend Developer (Independent Project)",
+          title: "GALAXIAD CINEMA CORE",
+          role: "Backend / Full-stack Developer",
           desc: [
-            "Designed and built a modular backend from scratch using ASP.NET Core and MS SQL, applying SOLID principles and the Factory pattern.",
-            "Implemented secure token-based authentication (JWT) with Role-Based Access Control (RBAC) stored via secure HttpOnly cookies.",
-            "Containerized the API service using Docker, improving pipeline deployments and streamlining local development environments."
-          ]
+            "Built an end-to-end cinema platform: booking, POS, multi-role admin, shift attendance, promotions, and revenue dashboards.",
+            "ASP.NET Core 8 API with WebSocket seat locking, SQL Server, Redis cache/chat history, and gRPC bridge to a Python AI service.",
+            "AI stack: FastAPI + LangChain Agent + DeepSeek LLM + Qdrant vectors for chatbot booking flow and personalized recommendations. Frontend on React + Vite + TypeScript.",
+          ],
         },
         traceability: {
-          title: "DRUG TRACEABILITY DAPP",
-          role: "Backend & Blockchain Developer",
+          title: "DRUG TRACEABILITY CONTRACTS",
+          role: "Blockchain / Smart Contract Developer",
           desc: [
-            "Co-developed a decentralized backend using ExpressJS and MongoDB, following Domain-Driven Design (DDD) principles.",
-            "Integrated REST APIs with blockchain smart contracts (Solidity) via Hardhat to trace supply chain logistics.",
-            "Secured telemetry record storage using Mongoose schemas and optimized query execution time for supply audits."
-          ]
-        }
-      }
+            "Implemented Solidity contracts with OpenZeppelin ERC-1155 batch NFTs and role-based access (Manufacturer, Distributor, Pharmacy, Admin).",
+            "On-chain supply trail: mint, manufacturer-to-distributor transfer, dual-sign distributor/pharmacy contracts, then pharmacy handoff with full tracking history.",
+            "Hardhat + TypeScript + Ethers.js + Ignition deploy pipeline targeting Pione Zero Chain and Sepolia, with Mocha/Chai tests and TypeChain bindings.",
+          ],
+        },
+      },
     },
     achievements: {
-      eyebrow: "04 // RECOGNITIONS",
+      eyebrow: "RECOGNITIONS",
       title: "Pione Hackathon 2025",
       subtitle: "3rd Place · Team: Dev Chicken HUFLIT",
-      desc: "Awarded 3rd place for developing the decentralized 'Drug Traceability' platform, co-designing the database logs, and establishing API integrations with smart contracts."
+      desc: "Awarded 3rd place for the Drug Traceability dApp, contributing smart-contract design (access control, NFT lifecycle, transfer events) and blockchain integration on Pione Zero Chain.",
     },
     contact: {
-      eyebrow: "05 // CONTACT",
+      eyebrow: "CONTACT",
       title: "Get In Touch",
-      subtext: "I am currently seeking Backend Developer Intern positions to collaborate on real-world systems. Drop me a line, and let's build something secure and scalable together.",
+      subtext:
+        "I am seeking Backend Developer Intern roles to ship real production systems. Reach out if you want someone who cares about APIs, data integrity, and clean architecture.",
       address: "Binh Thanh District, Ho Chi Minh City, Vietnam",
       labelName: "SENDER NAME",
       labelEmail: "EMAIL ADDRESS",
@@ -115,12 +121,12 @@ export const translations = {
       btnSending: "SENDING...",
       btnSuccess: "MESSAGE SENT",
       msgSuccess: "Thank you! Your message has been sent successfully.",
-      msgError: "Error: Please fill in all fields correctly."
+      msgError: "Error: Please fill in all fields correctly.",
     },
     footer: {
       about: "ABOUT",
       projects: "PROJECTS",
-      github: "GITHUB"
+      github: "GITHUB",
     },
     sidenav: {
       hero: "HERO",
@@ -128,8 +134,8 @@ export const translations = {
       skills: "SKILLS",
       projects: "PROJECTS",
       awards: "AWARDS",
-      contact: "CONTACT"
-    }
+      contact: "CONTACT",
+    },
   },
   vi: {
     nav: {
@@ -138,104 +144,110 @@ export const translations = {
       projects: "DỰ ÁN",
       awards: "THÀNH TỰU",
       contact: "LIÊN HỆ",
-      btnContact: "LIEN_HE.sh"
+      btnContact: "LIEN_HE.sh",
+      themeLight: "Chế độ sáng",
+      themeDark: "Chế độ tối",
     },
     hero: {
       eyebrow: "System Online",
       title: "TRẦN ANH ĐỨC",
       subtitle: "Intern Backend Developer",
-      subtext: "Xây dựng các dịch vụ backend hiệu năng cao và kiến trúc hệ thống bền vững. Chuyên sâu về thiết kế API bảo mật, tối ưu hóa cơ sở dữ liệu và hạ tầng đáng tin cậy.",
+      subtext:
+        "Xây dựng dịch vụ backend có khả năng mở rộng và kiến trúc hệ thống ổn định. Tập trung vào API bảo mật, hiệu năng dữ liệu và hạ tầng sẵn sàng production.",
       btnProjects: "Xem Dự Án Của Tôi",
       btnContact: "Liên Hệ Ngay",
       monitorTitle: "System Overview",
       portBind: "CONG_KET_NOI",
       database: "CO_SO_DU_LIEU",
       env: "MOI_TRUONG",
-      envValue: "Vận hành (Production)"
+      envValue: "Production",
     },
     about: {
-      eyebrow: "01 // VỀ TÔI",
+      eyebrow: "VỀ TÔI",
       title: "Hành trình Backend",
       bioParagraphs: [
-        "Tôi là sinh viên ngành Kỹ thuật Phần mềm tại Đại học HUFLIT, chuyên sâu về kỹ thuật hệ thống backend và cơ sở dữ liệu. Tôi thiết kế và xây dựng các kiến trúc backend phân tán bền vững, giúp tối ưu hóa hiệu năng và mở rộng dưới áp lực lớn.",
-        "Sử dụng các công nghệ như .NET/ASP.NET Core và Node.js (ExpressJS), tôi tập trung vào các mẫu thiết kế mã nguồn sạch, dịch vụ mô-đun và tích hợp API bảo mật nhằm xây dựng các hệ thống thực tế đáng tin cậy.",
-        "Tư duy phân tích và kinh nghiệm thi đấu hackathon đã giúp tôi rèn luyện kỹ năng giải quyết các vấn đề hạ tầng phức tạp dưới áp lực thời gian, hướng đến việc kiến thiết các hệ thống tối ưu hóa thời gian hoạt động, an toàn luồng và giảm thiểu phụ thuộc."
+        "Tôi là sinh viên Kỹ thuật Phần mềm tại Đại học HUFLIT, chuyên sâu backend, API và kiến trúc hướng dữ liệu. Tôi thiết kế dịch vụ dễ đọc, dễ mở rộng dưới tải.",
+        "Công nghệ chính: ASP.NET Core, Node.js, và tooling blockchain khi sản phẩm cần tin cậy on-chain. Phân tầng rõ, auth chắc, và hiệu năng đo được là tiêu chuẩn tôi giữ.",
+        "Kinh nghiệm hackathon giúp tôi ship nhanh nhưng vẫn giữ cấu trúc: dịch vụ module, contract tường minh, và hệ thống người khác có thể bảo trì.",
       ],
       timelineTitle: "Timeline Kinh nghiệm",
       timelineItems: [
         {
-          date: "Q1.2026 — Q2.2026",
-          title: "Hệ thống Quản lý Rạp chiếu phim",
-          desc: "Independent Project: Thiết kế kiến trúc backend độc lập với hơn 30 RESTful APIs bằng ASP.NET Core & MS SQL."
+          date: "Q1.2026 - Q2.2026",
+          title: "Galaxiad Cinema Core",
+          desc: "Nền tảng rạp chiếu full-stack: ASP.NET Core 8, React, SQL Server, Redis, AI (FastAPI + LangChain), khóa ghế realtime và vận hành đa vai trò.",
         },
         {
           date: "Q4.2025",
-          title: "dApp Truy xuất Nguồn gốc Thuốc",
-          desc: "Pione Hackathon 2025: Đồng phát triển backend theo mô hình DDD và tích hợp lắng nghe sự kiện hợp đồng thông minh qua Hardhat."
+          title: "Drug Traceability Contracts",
+          desc: "Pione Hackathon 2025: Smart contract Solidity (ERC-1155 + RBAC) trên Hardhat, deploy Pione Zero Chain và Sepolia.",
         },
         {
-          date: "2023 — 2027",
+          date: "2023 - 2027",
           title: "Chuyên ngành Kỹ thuật Phần mềm",
-          desc: "Đại học HUFLIT: Tập trung nghiên cứu Cấu trúc dữ liệu, OOP, Giải thuật và Hệ quản trị CSDL."
-        }
+          desc: "Đại học HUFLIT: Cấu trúc dữ liệu, OOP, Giải thuật và Hệ quản trị CSDL.",
+        },
       ],
       interestsTitle: "Cảm hứng & Sở thích",
-      interestsDesc: "Vật lý thiên văn & Vũ trụ học — Đam mê tìm hiểu về trọng lực, thuyết tương đối và cơ học quỹ đạo. Niềm cảm hứng khám phá các hệ thống quy mô lớn, phức tạp trong vũ trụ được tôi chuyển hóa trực tiếp vào tư duy backend, giúp tôi thiết kế các hệ thống phân tán chặt chẽ, tối ưu và có độ bền bỉ cao."
+      interestsDesc:
+        "Vật lý thiên văn và vũ trụ học. Hiểu các hệ thống quy mô lớn, tất định giúp tôi thiết kế backend phân tán có cấu trúc và độ bền cao hơn.",
     },
     skills: {
-      eyebrow: "02 // KỸ NĂNG",
+      eyebrow: "KỸ NĂNG",
       title: "Skills & Technologies",
       groups: {
         languages: "Ngôn ngữ lập trình",
         frameworks: "Frameworks & ORMs",
-        databases: "Cơ sở dữ liệu",
+        databases: "CSDL & Cache",
         tools: "Công cụ & Kiến trúc",
-        spoken: "Ngôn ngữ giao tiếp"
+        spoken: "Ngôn ngữ giao tiếp",
       },
       spokenItems: [
         { name: "Tiếng Việt (Bản ngữ)", level: 100 },
-        { name: "Tiếng Anh (Lưu loát)", level: 75 }
-      ]
+        { name: "Tiếng Anh (Lưu loát)", level: 75 },
+      ],
     },
     projects: {
-      eyebrow: "03 // DỰ ÁN",
+      eyebrow: "DỰ ÁN",
       title: "Featured Projects",
-      badgeSolo: "Independent Developer",
-      badgeHackathon: "3rd Place - Pione Hackathon 2025",
+      badgeSolo: "Dự án độc lập",
+      badgeHackathon: "Giải Ba - Pione Hackathon 2025",
       repoLink: "Mã Nguồn",
+      contractLink: "Smart Contracts",
       liveLink: "Bản Demo",
       videoLink: "Video Demo",
       items: {
         cinema: {
-          title: "HỆ THỐNG QUẢN LÝ RẠP CHIẾU PHIM",
-          role: "Lập trình viên Backend (Independent Project)",
+          title: "GALAXIAD CINEMA CORE",
+          role: "Lập trình viên Backend / Full-stack",
           desc: [
-            "Thiết kế và xây dựng kiến trúc backend dạng tách biệt (decoupled) từ đầu, áp dụng nguyên lý SOLID và Factory pattern.",
-            "Triển khai cơ chế xác thực JWT kết hợp phân quyền RBAC bảo mật cao, lưu trữ token thông qua HttpOnly Cookies để chống tấn công đánh cắp phiên.",
-            "Đóng gói dịch vụ API bằng Docker, giúp tiêu chuẩn hóa môi trường phát triển local và tối ưu hóa quy trình triển khai."
-          ]
+            "Xây dựng nền tảng rạp chiếu end-to-end: đặt vé, POS, admin đa vai trò, chấm công ca, khuyến mãi và dashboard doanh thu.",
+            "API ASP.NET Core 8 với khóa ghế WebSocket realtime, SQL Server, Redis (cache/lịch sử chat), cầu gRPC tới dịch vụ AI Python.",
+            "AI stack: FastAPI + LangChain Agent + DeepSeek LLM + Qdrant cho chatbot đặt vé và gợi ý phim cá nhân hóa. Frontend React + Vite + TypeScript.",
+          ],
         },
         traceability: {
-          title: "DAPP TRUY XUẤT NGUỒN GỐC THUỐC",
-          role: "Lập trình viên Backend & Blockchain",
+          title: "DRUG TRACEABILITY CONTRACTS",
+          role: "Lập trình viên Blockchain / Smart Contract",
           desc: [
-            "Đồng phát triển ứng dụng backend phi tập trung bằng ExpressJS và MongoDB, áp dụng các nguyên lý thiết kế Domain-Driven Design (DDD).",
-            "Tích hợp các cổng REST APIs với hợp đồng thông minh blockchain (Solidity) qua thư viện Hardhat để truy xuất chuỗi cung ứng.",
-            "Bảo mật và chuẩn hóa lưu trữ lịch sử dữ liệu bằng Mongoose schemas, tối ưu hóa tốc độ truy vấn phục vụ việc kiểm toán nguồn gốc."
-          ]
-        }
-      }
+            "Viết smart contract Solidity với OpenZeppelin ERC-1155 (batch NFT) và phân quyền vai trò (Manufacturer, Distributor, Pharmacy, Admin).",
+            "Chuỗi cung ứng on-chain: mint, chuyển NSX-NPP, ký hợp đồng đôi NPP/nhà thuốc, bàn giao nhà thuốc kèm lịch sử tracking đầy đủ.",
+            "Pipeline Hardhat + TypeScript + Ethers.js + Ignition deploy lên Pione Zero Chain và Sepolia, kèm test Mocha/Chai và TypeChain.",
+          ],
+        },
+      },
     },
     achievements: {
-      eyebrow: "04 // THÀNH TỰU",
+      eyebrow: "THÀNH TỰU",
       title: "Pione Hackathon 2025",
       subtitle: "Giải Ba · Đội tuyển: Dev Chicken HUFLIT",
-      desc: "Đoạt giải Ba chung cuộc nhờ phát triển ứng dụng phi tập trung 'Truy xuất nguồn gốc thuốc', thiết kế cấu trúc lưu trữ cơ sở dữ liệu và tích hợp API với các smart contract trên blockchain."
+      desc: "Đoạt giải Ba với dApp Truy xuất nguồn gốc thuốc, đóng góp thiết kế smart contract (access control, vòng đời NFT, sự kiện chuyển giao) và tích hợp blockchain trên Pione Zero Chain.",
     },
     contact: {
-      eyebrow: "05 // LIÊN HỆ",
+      eyebrow: "LIÊN HỆ",
       title: "Liên Hệ",
-      subtext: "Tôi hiện đang tìm kiếm cơ hội thực tập vị trí Backend Developer để cống hiến cho các dự án thực tế. Hãy để lại tin nhắn và cùng nhau xây dựng các hệ thống bảo mật, ổn định.",
+      subtext:
+        "Tôi đang tìm cơ hội thực tập Backend Developer để tham gia hệ thống production thực tế. Liên hệ nếu bạn cần người quan tâm API, tính toàn vẹn dữ liệu và kiến trúc sạch.",
       address: "Quận Bình Thạnh, TP. Hồ Chí Minh, Việt Nam",
       labelName: "TÊN NGƯỜI GỬI",
       labelEmail: "ĐỊA CHỈ EMAIL",
@@ -247,12 +259,12 @@ export const translations = {
       btnSending: "ĐANG GỬI...",
       btnSuccess: "ĐÃ GỬI XONG",
       msgSuccess: "Cảm ơn bạn! Tin nhắn của bạn đã được gửi thành công.",
-      msgError: "Lỗi: Vui lòng nhập đầy đủ các trường thông tin."
+      msgError: "Lỗi: Vui lòng nhập đầy đủ các trường thông tin.",
     },
     footer: {
       about: "VỀ TÔI",
       projects: "DỰ ÁN",
-      github: "GITHUB"
+      github: "GITHUB",
     },
     sidenav: {
       hero: "TRANG ĐẦU",
@@ -260,8 +272,8 @@ export const translations = {
       skills: "KỸ NĂNG",
       projects: "DỰ ÁN",
       awards: "THÀNH TỰU",
-      contact: "LIÊN HỆ"
-    }
+      contact: "LIÊN HỆ",
+    },
   },
   ru: {
     nav: {
@@ -270,104 +282,110 @@ export const translations = {
       projects: "ПРОЕКТЫ",
       awards: "ДОСТИЖЕНИЯ",
       contact: "КОНТАКТЫ",
-      btnContact: "CONTACT.sh"
+      btnContact: "CONTACT.sh",
+      themeLight: "Светлая тема",
+      themeDark: "Тёмная тема",
     },
     hero: {
       eyebrow: "System Online",
       title: "TRẦN ANH ĐỨC",
       subtitle: "Intern Backend Developer",
-      subtext: "Разработка высокомасштабируемых серверных служб и надежных системных архитектур. Специализируюсь на безопасном проектировании API, оптимизации баз данных и надежной инфраструктуре.",
+      subtext:
+        "Разработка масштабируемых backend-сервисов и надежных системных архитектур. Фокус на безопасных API, производительности данных и production-инфраструктуре.",
       btnProjects: "Посмотреть Мои Проекты",
       btnContact: "Связаться Со Мной",
       monitorTitle: "System Overview",
       portBind: "PORT_BIND",
       database: "БАЗА ДАННЫХ",
       env: "СРЕДА",
-      envValue: "Продакшн"
+      envValue: "Продакшн",
     },
     about: {
-      eyebrow: "01 // ПРОФИЛЬ",
+      eyebrow: "ПРОФИЛЬ",
       title: "Обо мне",
       bioParagraphs: [
-        "Я студент факультета программной инженерии в Университете HUFLIT, специализируюсь на бэкенд-системах и проектировании баз данных. Я проектирую и создаю отказоустойчивые, распределенные бэкенд-архитектуры, которые оптимизируют производительность и масштабируются под высокой нагрузкой.",
-        "Используя такие технологии, как .NET/ASP.NET Core и Node.js (ExpressJS), я сосредотачиваюсь на шаблонах чистого кода, модульных сервисах и безопасной интеграции API для создания надежных реальных систем.",
-        "Мой аналитический подход и опыт участия в хакатонах помогли мне научиться решать сложные инфраструктурные задачи в сжатые сроки, создавая бэкенд-архитектуры с приоритетом на доступность (uptime), потокобезопасность (thread safety) и развязку зависимостей (decoupling)."
+        "Я студент программной инженерии в Университете HUFLIT, специализируюсь на backend, API и data-driven архитектуре. Проектирую сервисы, которые остаются читаемыми при росте нагрузки.",
+        "Основной стек: ASP.NET Core, Node.js и blockchain tooling, когда продукту нужна on-chain доверенность. Чистые границы, надежная auth и измеримая производительность для меня обязательны.",
+        "Хакатоны научили выпускать результат в сжатые сроки без потери структуры: модульные сервисы, явные контракты и системы, которые можно поддерживать.",
       ],
       timelineTitle: "Опыт работы",
       timelineItems: [
         {
-          date: "2026.Q1 — 2026.Q2",
-          title: "Система Управления Кинотеатром",
-          desc: "Independent Project: Разработал модульный бэкенд с более чем 30 RESTful API с использованием ASP.NET Core и MS SQL."
+          date: "2026.Q1 - 2026.Q2",
+          title: "Galaxiad Cinema Core",
+          desc: "Full-stack платформа кинотеатра: ASP.NET Core 8, React, SQL Server, Redis, AI (FastAPI + LangChain), realtime seat locking и multi-role ops.",
         },
         {
           date: "2025.Q4",
-          title: "dApp Отслеживания Лекарств",
-          desc: "Pione Hackathon 2025: Совместно разработал бэкенд по модели DDD и интегрировал слушатели событий смарт-контрактов через Hardhat."
+          title: "Drug Traceability Contracts",
+          desc: "Pione Hackathon 2025: Solidity смарт-контракты (ERC-1155 + RBAC) на Hardhat, деплой на Pione Zero Chain и Sepolia.",
         },
         {
-          date: "2023 — 2027",
-          title: "Программная инженерия (Специальность)",
-          desc: "Университет HUFLIT: Основной упор на структуры данных, ООП, алгоритмы и СУБД."
-        }
+          date: "2023 - 2027",
+          title: "Программная инженерия",
+          desc: "Университет HUFLIT: структуры данных, ООП, алгоритмы и СУБД.",
+        },
       ],
       interestsTitle: "Интересы и Вдохновение",
-      interestsDesc: "Астрофизика и Космология — Увлечен гравитацией, общей теорией относительности и орбитальной механикой. Эта страсть к пониманию сложных крупномасштабных систем напрямую переносится на мою работу в качестве backend-разработчика, где я проектирую структурированные, детерминированные и высоконадежные распределенные системы."
+      interestsDesc:
+        "Астрофизика и космология. Изучение крупномасштабных детерминированных систем формирует тот же подход, что я применяю при проектировании отказоустойчивых backend-систем.",
     },
     skills: {
-      eyebrow: "02 // ЭКСПЕРТИЗА",
+      eyebrow: "ЭКСПЕРТИЗА",
       title: "Skills & Technologies",
       groups: {
         languages: "Языки программирования",
         frameworks: "Фреймворки и ORM",
-        databases: "Базы данных",
+        databases: "БД и кэш",
         tools: "Инструменты и Архитектуры",
-        spoken: "Иностранные языки"
+        spoken: "Иностранные языки",
       },
       spokenItems: [
         { name: "Вьетнамский (Родной)", level: 100 },
-        { name: "Английский (Профессиональный)", level: 75 }
-      ]
+        { name: "Английский (Профессиональный)", level: 75 },
+      ],
     },
     projects: {
-      eyebrow: "03 // ПРОЕКТЫ",
+      eyebrow: "ПРОЕКТЫ",
       title: "Featured Projects",
-      badgeSolo: "Independent Developer",
-      badgeHackathon: "3rd Place - Pione Hackathon 2025",
+      badgeSolo: "Независимый проект",
+      badgeHackathon: "3-е место - Pione Hackathon 2025",
       repoLink: "Репозиторий",
+      contractLink: "Смарт-контракты",
       liveLink: "Демо-версия",
       videoLink: "Видео Демо",
       items: {
         cinema: {
-          title: "СИСТЕМА УПРАВЛЕНИЯ КИНОТЕАТРОМ",
-          role: "Backend Developer (Independent Project)",
+          title: "GALAXIAD CINEMA CORE",
+          role: "Backend / Full-stack разработчик",
           desc: [
-            "Разработал модульный бэкенд с нуля с использованием ASP.NET Core и MS SQL, применяя принципы SOLID и шаблон проектирования Factory.",
-            "Внедрил безопасную авторизацию на основе JWT с разграничением ролей доступа (RBAC), токены сохраняются в защищенных куках HttpOnly.",
-            "Контейнеризировал API сервис с помощью Docker, стандартизировав локальное окружение и улучшив процесс деплоя."
-          ]
+            "Сквозная платформа кинотеатра: бронирование, POS, multi-role admin, смены, акции и дашборды выручки.",
+            "API ASP.NET Core 8 с WebSocket-блокировкой мест, SQL Server, Redis (кэш/история чата) и gRPC-мостом к Python AI-сервису.",
+            "AI-стек: FastAPI + LangChain Agent + DeepSeek LLM + Qdrant для chatbot-бронирования и персональных рекомендаций. Frontend: React + Vite + TypeScript.",
+          ],
         },
         traceability: {
-          title: "DAPP ОТСЛЕЖИВАНИЯ LEKARSTV",
-          role: "Backend и Blockchain разработчик",
+          title: "DRUG TRACEABILITY CONTRACTS",
+          role: "Blockchain / Smart Contract разработчик",
           desc: [
-            "Совместно разработал децентрализованный бэкенд на ExpressJS и MongoDB с соблюдением подходов Domain-Driven Design (DDD).",
-            "Интегрировал REST API со смарт-контрактами на Solidity с использованием Hardhat для трассировки поставок.",
-            "Обеспечил безопасное хранение записей с помощью схем Mongoose, сократив время обработки аудиторских запросов."
-          ]
-        }
-      }
+            "Solidity-контракты на OpenZeppelin ERC-1155 (batch NFT) с ролевым доступом (Manufacturer, Distributor, Pharmacy, Admin).",
+            "On-chain цепочка поставок: mint, transfer производитель-дистрибьютор, двусторонний договор дистрибьютор/аптека и передача с полной историей трекинга.",
+            "Пайплайн Hardhat + TypeScript + Ethers.js + Ignition для Pione Zero Chain и Sepolia, тесты Mocha/Chai и TypeChain.",
+          ],
+        },
+      },
     },
     achievements: {
-      eyebrow: "04 // ДОСТИЖЕНИЯ",
+      eyebrow: "ДОСТИЖЕНИЯ",
       title: "Pione Hackathon 2025",
       subtitle: "3-е место · Команда: Dev Chicken HUFLIT",
-      desc: "Награжден 3-м местом за создание платформы 'Drug Traceability', совместное проектирование баз данных бэкенда и интеграцию API со смарт-контрактами."
+      desc: "3-е место за dApp Drug Traceability: вклад в дизайн смарт-контрактов (access control, жизненный цикл NFT, события transfer) и интеграцию с Pione Zero Chain.",
     },
     contact: {
-      eyebrow: "05 // КОНТАКТЫ",
+      eyebrow: "КОНТАКТЫ",
       title: "Связаться со мной",
-      subtext: "В данный момент я ищу стажировку (Intern) Backend-разработчика для участия в коммерческих проектах. Оставьте сообщение, и давайте построим надежную систему вместе.",
+      subtext:
+        "Ищу стажировку Backend-разработчика для реальных production-систем. Напишите, если нужен человек, который ценит API, целостность данных и чистую архитектуру.",
       address: "Район Биньтхань, Хошимин, Вьетнам",
       labelName: "ИМЯ ОТПРАВИТЕЛЯ",
       labelEmail: "АДРЕС EMAIL",
@@ -375,16 +393,16 @@ export const translations = {
       placeholderName: "Ваше имя",
       placeholderEmail: "you@example.com",
       placeholderMessage: "Введите ваше сообщение...",
-      btnSend: "ОТПРАВИТЬСООБЩЕНИЕ",
+      btnSend: "ОТПРАВИТЬ",
       btnSending: "ОТПРАВКА...",
       btnSuccess: "ОТПРАВЛЕНО",
       msgSuccess: "Спасибо! Ваше сообщение было успешно отправлено.",
-      msgError: "Ошибка: Пожалуйста, заполните все поля корректно."
+      msgError: "Ошибка: Пожалуйста, заполните все поля корректно.",
     },
     footer: {
       about: "ОБ АВТОРЕ",
       projects: "ПРОЕКТЫ",
-      github: "GITHUB"
+      github: "GITHUB",
     },
     sidenav: {
       hero: "НАЧАЛО",
@@ -392,7 +410,7 @@ export const translations = {
       skills: "НАВЫКИ",
       projects: "ПРОЕКТЫ",
       awards: "ДОСТИЖЕНИЯ",
-      contact: "КОНТАКТЫ"
-    }
-  }
+      contact: "КОНТАКТЫ",
+    },
+  },
 };

@@ -1,5 +1,4 @@
 import { useState, useEffect } from "react";
-import { motion } from "motion/react";
 import { useLanguage } from "../context/LanguageContext";
 
 interface SideLink {
@@ -37,8 +36,7 @@ export default function SideNav() {
       }
     };
 
-    window.addEventListener("scroll", handleScroll);
-    // Initial check
+    window.addEventListener("scroll", handleScroll, { passive: true });
     handleScroll();
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
@@ -57,10 +55,8 @@ export default function SideNav() {
 
   return (
     <div className="fixed right-6 top-1/2 -translate-y-1/2 z-50 hidden md:flex flex-col items-center gap-6 select-none">
-      {/* Center Line tracker */}
-      <div className="absolute top-2 bottom-2 w-[1px] bg-zinc-800/40 z-0 pointer-events-none" />
+      <div className="absolute top-2 bottom-2 w-[1px] bg-border z-0 pointer-events-none" />
 
-      {/* Navigation Bullets */}
       {sideLinks.map((link) => {
         const targetId = link.href.substring(1);
         const isActive = activeSection === targetId;
@@ -71,29 +67,18 @@ export default function SideNav() {
             key={link.key}
             href={link.href}
             onClick={(e) => handleClick(e, link.href)}
-            className="relative flex items-center justify-center p-2 group cursor-pointer z-10"
+            className="relative flex items-center justify-center p-2 group z-10"
             aria-label={`Scroll to ${label}`}
           >
-            {/* Tooltip Label (slides out on hover) */}
-            <span className="absolute right-8 font-mono text-[9px] text-zinc-500 tracking-widest bg-[#0c0c0e] border border-[#18181b] px-2 py-0.5 rounded-sm opacity-0 translate-x-2 pointer-events-none group-hover:opacity-100 group-hover:translate-x-0 group-hover:text-[#06b6d4] transition-all duration-200 shadow-lg">
+            <span className="absolute right-8 font-mono text-[9px] text-fg-subtle tracking-widest bg-bg-elevated border border-border px-2 py-0.5 rounded-sm opacity-0 translate-x-2 pointer-events-none group-hover:opacity-100 group-hover:translate-x-0 group-hover:text-accent transition-all duration-200 shadow-lg">
               {label}
             </span>
 
-            {/* Glowing Active Ring */}
-            {isActive && (
-              <motion.div
-                layoutId="activeBulletRing"
-                className="absolute w-5 h-5 border border-[#06b6d4]/40 rounded-full shadow-[0_0_8px_rgba(6,182,212,0.15)]"
-                transition={{ type: "spring", stiffness: 350, damping: 25 }}
-              />
-            )}
-
-            {/* Bullet Dot */}
             <div
               className={`w-2 h-2 rounded-full transition-all duration-300 ${
                 isActive
-                  ? "bg-[#06b6d4] scale-125 shadow-[0_0_8px_#06b6d4]"
-                  : "bg-zinc-700 group-hover:bg-zinc-500 group-hover:scale-110"
+                  ? "bg-accent scale-125 ring-4 ring-accent/20"
+                  : "bg-fg-subtle/50 group-hover:bg-fg-muted group-hover:scale-110"
               }`}
             />
           </a>

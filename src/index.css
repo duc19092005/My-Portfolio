@@ -1,14 +1,73 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --font-display: "Geist Sans", "Inter", sans-serif;
   --font-mono: "Geist Mono", "JetBrains Mono", monospace;
   --font-sans: "Inter", sans-serif;
+
+  --color-bg: var(--bg);
+  --color-bg-elevated: var(--bg-elevated);
+  --color-bg-muted: var(--bg-muted);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-subtle: var(--fg-subtle);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-fg: var(--accent-fg);
+  --color-invert: var(--invert);
+  --color-invert-fg: var(--invert-fg);
+  --color-nav: var(--nav);
+  --color-canvas: var(--canvas);
+}
+
+/* Dark (default brand look) */
+:root,
+.dark {
+  --bg: #050507;
+  --bg-elevated: #0c0c0e;
+  --bg-muted: #18181b;
+  --border: #18181b;
+  --border-strong: #3f3f46;
+  --fg: #f4f4f5;
+  --fg-muted: #a1a1aa;
+  --fg-subtle: #71717a;
+  --accent: #06b6d4;
+  --accent-soft: rgba(6, 182, 212, 0.1);
+  --accent-fg: #050507;
+  --invert: #f4f4f5;
+  --invert-fg: #050507;
+  --nav: rgba(5, 5, 7, 0.8);
+  --canvas: #050507;
+  color-scheme: dark;
+}
+
+/* Light */
+.light {
+  --bg: #f8f9fb;
+  --bg-elevated: #ffffff;
+  --bg-muted: #eef0f4;
+  --border: #e4e4e7;
+  --border-strong: #d4d4d8;
+  --fg: #18181b;
+  --fg-muted: #52525b;
+  --fg-subtle: #71717a;
+  --accent: #0891b2;
+  --accent-soft: rgba(8, 145, 178, 0.12);
+  --accent-fg: #ffffff;
+  --invert: #18181b;
+  --invert-fg: #fafafa;
+  --nav: rgba(248, 249, 251, 0.85);
+  --canvas: #f1f3f7;
+  color-scheme: light;
 }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 88px; /* Offset for sticky navbar */
+  scroll-padding-top: 88px;
 }
 
 @media (min-width: 768px) {
@@ -17,51 +76,41 @@ html {
   }
 }
 
-/* Hide cursor class applied by CustomCursor.tsx */
-.no-cursor,
-.no-cursor * {
-  cursor: none !important;
-}
-
 body {
-  background-color: #050507; /* Deepest Void Charcoal */
-  color: #e5e5e5; /* Zinc light gray */
+  background-color: var(--bg);
+  color: var(--fg-muted);
   overflow-x: hidden;
   font-family: var(--font-sans);
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
-/* Custom selection styling (clean gray/steel) */
 ::selection {
-  background-color: #27272a; /* zinc-800 */
-  color: #f4f4f5; /* zinc-100 */
+  background-color: var(--bg-muted);
+  color: var(--fg);
 }
 
-/* Monospace text styles */
 .font-mono {
   font-family: var(--font-mono);
 }
 
-/* Custom Scrollbars (dark-tech gray) */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #050507;
+  background: var(--bg);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(244, 244, 245, 0.1);
+  background: color-mix(in srgb, var(--fg) 12%, transparent);
   border-radius: 9999px;
-  border: 1px solid rgba(255, 255, 255, 0.02);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(244, 244, 245, 0.3);
+  background: color-mix(in srgb, var(--fg) 28%, transparent);
 }
 
-/* Desktop layout rules (sections fit viewport and center content) */
 @media (min-width: 768px) {
   section {
     min-height: 100dvh;
