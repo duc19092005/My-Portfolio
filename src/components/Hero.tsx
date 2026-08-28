@@ -1,4 +1,11 @@
-import { IconArrowRight, IconTerminal } from "@tabler/icons-react";
+import {
+  IconArrowRight,
+  IconSparkles,
+  IconCpu,
+  IconShieldLock,
+  IconMail,
+  IconLayersSubtract,
+} from "@tabler/icons-react";
 import { useLanguage } from "../context/LanguageContext";
 import ScrollReveal from "./ScrollReveal";
 
@@ -20,70 +27,77 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      className="relative min-h-[100dvh] flex flex-col justify-center bg-bg text-fg-muted px-6 md:px-12 pt-20 border-b border-border snap-start scroll-mt-[88px] transition-colors duration-300"
+      className="relative min-h-[100dvh] flex flex-col justify-center bg-bg text-fg-muted px-6 md:px-12 py-24 md:py-32 border-b border-border snap-start scroll-mt-[88px] transition-colors duration-300 overflow-hidden"
     >
-      <div className="max-w-6xl mx-auto w-full grid md:grid-cols-12 gap-12 items-center">
-        <ScrollReveal className="md:col-span-8 flex flex-col items-start text-left">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-border bg-bg-elevated mb-6">
-            <IconTerminal size={12} className="text-accent" />
-            <span className="font-mono text-[10px] tracking-widest text-fg-muted uppercase">
-              {t.hero.eyebrow}
+      {/* Background ambient lighting */}
+      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] bg-accent/5 rounded-full blur-3xl pointer-events-none -z-10" />
+
+      <div className="max-w-4xl mx-auto w-full">
+        {/* Top Status Pill */}
+        <ScrollReveal className="mb-6">
+          <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-border bg-bg-elevated/80 backdrop-blur-sm shadow-xs">
+            <span className="relative flex h-2 w-2">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
             </span>
-          </div>
-
-          <h1 className="font-sans text-5xl md:text-7xl font-extrabold tracking-tight text-fg leading-none mb-6">
-            {t.hero.title}
-          </h1>
-
-          <h2 className="text-lg md:text-xl font-mono text-accent mb-6 font-semibold tracking-wide uppercase">
-            {t.hero.subtitle}
-          </h2>
-
-          <p className="text-base md:text-lg text-fg-muted max-w-2xl mb-8 leading-relaxed">
-            {t.hero.subtext}
-          </p>
-
-          <div className="flex flex-wrap gap-4">
-            <a
-              href="#projects"
-              onClick={(e) => handleScrollClick(e, "#projects")}
-              className="inline-flex items-center gap-2 bg-invert text-invert-fg hover:opacity-90 transition-opacity px-6 py-3 rounded-sm font-semibold text-sm"
-            >
-              <span>{t.hero.btnProjects}</span>
-              <IconArrowRight size={16} />
-            </a>
-            <a
-              href="#contact"
-              onClick={(e) => handleScrollClick(e, "#contact")}
-              className="inline-flex items-center gap-2 border border-border hover:border-border-strong bg-bg-elevated text-fg transition-colors px-6 py-3 rounded-sm font-medium text-sm"
-            >
-              <span>{t.hero.btnContact}</span>
-            </a>
+            <span className="font-mono text-xs text-fg-muted tracking-wide">
+              {t.hero.statusPill}
+            </span>
           </div>
         </ScrollReveal>
 
-        <ScrollReveal className="md:col-span-4 hidden md:flex justify-center" delay={0.1}>
-          <div className="border border-border bg-bg-elevated p-8 rounded-sm w-72 flex flex-col gap-6 shadow-sm">
-            <div className="flex justify-between items-start">
-              <span className="font-mono text-[10px] text-accent font-bold">
-                {t.hero.monitorTitle}
+        {/* Main Hero Card */}
+        <ScrollReveal delay={0.05}>
+          <div className="border border-border bg-bg-elevated/90 hover:border-border-strong transition-all duration-300 rounded-xl p-8 sm:p-12 md:p-14 shadow-xs">
+            <div className="flex items-center gap-2 mb-4">
+              <IconSparkles size={18} className="text-accent" />
+              <span className="font-mono text-xs text-accent font-bold tracking-widest uppercase">
+                {t.hero.subtitle}
               </span>
-              <div className="w-2 h-2 rounded-full bg-accent" />
             </div>
 
-            <div className="space-y-2 font-mono text-xs text-fg-muted">
-              <div className="flex justify-between border-b border-border pb-2">
-                <span>{t.hero.portBind}</span>
-                <span className="text-fg">8080</span>
-              </div>
-              <div className="flex justify-between border-b border-border pb-2">
-                <span>{t.hero.database}</span>
-                <span className="text-fg">SQL Server</span>
-              </div>
-              <div className="flex justify-between border-b border-border pb-2">
-                <span>{t.hero.env}</span>
-                <span className="text-teal-600 dark:text-teal-400">{t.hero.envValue}</span>
-              </div>
+            <h1 className="font-sans text-4xl sm:text-6xl md:text-7xl font-black tracking-tight text-fg leading-[1.05] mb-6">
+              {t.hero.title}
+            </h1>
+
+            <p className="text-base sm:text-xl text-fg-muted leading-relaxed mb-10 max-w-2xl font-sans">
+              {t.hero.subtext}
+            </p>
+
+            {/* CTA Buttons */}
+            <div className="flex flex-wrap items-center gap-4 mb-10">
+              <a
+                href="#projects"
+                onClick={(e) => handleScrollClick(e, "#projects")}
+                className="inline-flex items-center gap-2.5 bg-invert text-invert-fg hover:opacity-90 transition-all px-7 py-3.5 rounded-lg font-semibold text-sm shadow-sm group"
+              >
+                <span>{t.hero.btnProjects}</span>
+                <IconArrowRight size={17} className="transition-transform group-hover:translate-x-1" />
+              </a>
+              <a
+                href="#contact"
+                onClick={(e) => handleScrollClick(e, "#contact")}
+                className="inline-flex items-center gap-2 border border-border hover:border-border-strong bg-bg text-fg transition-colors px-6 py-3.5 rounded-lg font-medium text-sm"
+              >
+                <IconMail size={16} className="text-accent" />
+                <span>{t.hero.btnContact}</span>
+              </a>
+            </div>
+
+            {/* Core Pillars */}
+            <div className="flex flex-wrap gap-2.5 pt-8 border-t border-border/80">
+              <span className="inline-flex items-center gap-2 font-mono text-xs text-fg bg-bg px-3 py-1.5 rounded-md border border-border">
+                <IconLayersSubtract size={14} className="text-accent" />
+                {t.hero.badgeArchitecture}
+              </span>
+              <span className="inline-flex items-center gap-2 font-mono text-xs text-fg bg-bg px-3 py-1.5 rounded-md border border-border">
+                <IconCpu size={14} className="text-accent" />
+                {t.hero.badgePerformance}
+              </span>
+              <span className="inline-flex items-center gap-2 font-mono text-xs text-fg bg-bg px-3 py-1.5 rounded-md border border-border">
+                <IconShieldLock size={14} className="text-accent" />
+                {t.hero.badgeSecurity}
+              </span>
             </div>
           </div>
         </ScrollReveal>
@@ -91,3 +105,5 @@ export default function Hero() {
     </section>
   );
 }
+
+

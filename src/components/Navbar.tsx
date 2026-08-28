@@ -86,9 +86,9 @@ export default function Navbar() {
         <a
           href="#hero"
           onClick={(e) => handleLinkClick(e, "#hero")}
-          className="text-2xl font-extrabold text-fg tracking-tight hover:text-accent transition-colors"
+          className="font-mono text-xl font-bold text-fg tracking-tight hover:text-accent transition-colors"
         >
-          TAD<span className="text-accent">.dev</span>
+          ~/<span className="text-accent">dev</span>
         </a>
 
         <div className="hidden md:flex gap-8 items-center">

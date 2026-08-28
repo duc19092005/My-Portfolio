@@ -13,16 +13,24 @@ export default function Footer() {
 
   return (
     <footer className="bg-bg border-t border-border py-12 transition-colors duration-300">
-      <div className="flex flex-col md:flex-row justify-between items-center w-full px-6 md:px-12 gap-6 max-w-7xl mx-auto font-mono text-[10px] text-fg-subtle">
-        <a
-          href="#hero"
-          onClick={handleScrollTop}
-          className="hover:text-accent transition-colors uppercase tracking-widest font-semibold"
-        >
-          © 2026 TRAN ANH DUC
-        </a>
+      <div className="flex flex-col md:flex-row justify-between items-center w-full px-6 md:px-12 gap-6 max-w-7xl mx-auto font-mono text-xs text-fg-subtle">
+        <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-center sm:text-left">
+          <a
+            href="#hero"
+            onClick={handleScrollTop}
+            className="hover:text-accent transition-colors uppercase tracking-widest font-bold text-fg"
+          >
+            © 2026 TRAN ANH DUC
+          </a>
+          {t.footer.rights && (
+            <>
+              <span className="hidden sm:inline text-border-strong">•</span>
+              <span className="text-fg-muted text-[11px]">{t.footer.rights}</span>
+            </>
+          )}
+        </div>
 
-        <div className="flex gap-6">
+        <div className="flex gap-6 text-[11px]">
           <a
             href="#about"
             className="hover:text-accent transition-colors tracking-widest uppercase"
@@ -48,3 +56,4 @@ export default function Footer() {
     </footer>
   );
 }
+
