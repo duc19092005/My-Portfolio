@@ -1,63 +1,63 @@
-import { useState, useEffect, useRef } from "react";
-import { motion, AnimatePresence } from "motion/react";
+﻿import { useState, useEffect, useRef } from "react";
 import {
-  IconMenu2,
-  IconX,
-  IconTerminal,
-  IconChevronDown,
-  IconGlobe,
-  IconSun,
-  IconMoon,
-} from "@tabler/icons-react";
-import { useLanguage } from "../context/LanguageContext";
+  Sun,
+  Moon,
+  Globe,
+  ChevronDown,
+  Menu,
+  X,
+  FileText,
+  MessageSquare,
+} from "lucide-react";
+import { motion, AnimatePresence } from "motion/react";
 import { useTheme } from "../context/ThemeContext";
-
-interface NavLink {
-  key: "about" | "skills" | "projects" | "awards" | "contact";
-  href: string;
-}
-
-const links: NavLink[] = [
-  { key: "about", href: "#about" },
-  { key: "skills", href: "#skills" },
-  { key: "projects", href: "#projects" },
-  { key: "awards", href: "#achievements" },
-  { key: "contact", href: "#contact" },
-];
+import { useLanguage } from "../context/LanguageContext";
 
 export default function Navbar() {
+  const { theme, toggleTheme } = useTheme();
+  const { language, setLanguage, t } = useLanguage();
   const [isOpen, setIsOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState("hero");
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [isMobileDropdownOpen, setIsMobileDropdownOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState<string>("hero");
   const dropdownRef = useRef<HTMLDivElement>(null);
-  const { language, setLanguage, t } = useLanguage();
-  const { theme, toggleTheme } = useTheme();
+
+  const links: { key: keyof typeof t.nav; href: string }[] = [
+    { key: "about", href: "#about" },
+    { key: "skills", href: "#skills" },
+    { key: "projects", href: "#projects" },
+    { key: "awards", href: "#awards" },
+    { key: "contact", href: "#contact" },
+  ];
 
   useEffect(() => {
     const handleScroll = () => {
-      const scrollPos = window.scrollY + 100;
-      for (const link of links) {
-        const id = link.href.substring(1);
-        const el = document.getElementById(id);
-        if (el) {
-          const top = el.offsetTop;
-          const height = el.offsetHeight;
-          if (scrollPos >= top && scrollPos < top + height) {
-            setActiveSection(id);
+      const sections = ["hero", "about", "skills", "projects", "awards", "contact"];
+      const scrollPosition = window.scrollY + 200;
+
+      for (const sectionId of sections) {
+        const element = document.getElementById(sectionId);
+        if (element) {
+          const top = element.offsetTop;
+          const height = element.offsetHeight;
+          if (scrollPosition >= top && scrollPosition < top + height) {
+            setActiveSection(sectionId);
             break;
           }
         }
       }
     };
 
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(event.target as Node)
+      ) {
         setIsDropdownOpen(false);
       }
     };
@@ -68,30 +68,33 @@ export default function Navbar() {
   const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault();
     setIsOpen(false);
+    setIsDropdownOpen(false);
     const targetId = href.substring(1);
     const targetElement = document.getElementById(targetId);
     if (targetElement) {
-      setTimeout(() => {
-        targetElement.scrollIntoView({
-          behavior: "smooth",
-          block: "start",
-        });
-      }, 80);
+      targetElement.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
     }
   };
 
   return (
-    <nav className="fixed top-0 left-0 w-full z-50 bg-nav backdrop-blur-md border-b border-border transition-colors duration-300">
-      <div className="flex justify-between items-center w-full px-6 md:px-12 py-4 max-w-7xl mx-auto h-[88px]">
+    <nav className="fixed top-0 left-0 right-0 z-50 bg-bg/85 backdrop-blur-md border-b border-border transition-colors duration-300">
+      <div className="max-w-7xl mx-auto px-6 md:px-12 h-16 flex items-center justify-between">
         <a
           href="#hero"
           onClick={(e) => handleLinkClick(e, "#hero")}
-          className="font-mono text-xl font-bold text-fg tracking-tight hover:text-accent transition-colors"
+          className="font-mono text-sm font-bold text-fg flex items-center gap-2 hover:text-accent transition-colors group"
         >
-          ~/<span className="text-accent">dev</span>
+          <span className="text-accent group-hover:-translate-x-0.5 transition-transform">
+            ~
+          </span>
+          <span className="tracking-wider">/dev</span>
         </a>
 
-        <div className="hidden md:flex gap-8 items-center">
+        {/* Center Nav Links */}
+        <div className="hidden md:flex items-center gap-8">
           {links.map((link) => {
             const isActive = activeSection === link.href.substring(1);
             const label = t.nav[link.key];
@@ -100,43 +103,50 @@ export default function Navbar() {
                 key={link.key}
                 href={link.href}
                 onClick={(e) => handleLinkClick(e, link.href)}
-                className={`font-sans text-[13px] font-semibold tracking-wider transition-all relative py-1 uppercase ${
-                  isActive
-                    ? "text-fg font-bold"
-                    : "text-fg-muted hover:text-fg hover:font-bold"
+                className={`font-sans text-xs font-semibold tracking-wider transition-colors uppercase ${
+                  isActive ? "text-accent font-bold" : "text-fg-muted hover:text-fg"
                 }`}
               >
                 {label}
-                {isActive && (
-                  <motion.span
-                    layoutId="activeNavLine"
-                    className="absolute bottom-0 left-0 w-full h-[1.5px] bg-accent"
-                    transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                  />
-                )}
               </a>
             );
           })}
         </div>
 
+        {/* Right Action Buttons */}
         <div className="hidden md:flex items-center gap-3">
+          {/* CV Direct Button */}
+          <a
+            href="/cv/TranAnhDuc_CV.pdf"
+            target="_blank"
+            rel="noreferrer"
+            className="flex items-center gap-1.5 font-mono text-xs text-fg-muted hover:text-accent px-3 py-2 border border-border rounded-md bg-bg-elevated/60 hover:border-accent/40 transition-all duration-200"
+            aria-label="Download CV"
+            download="TranAnhDuc_Backend_Developer_CV.pdf"
+          >
+            <FileText size={14} className="text-accent" />
+            <span>CV</span>
+          </a>
+
+          {/* Theme Toggle */}
           <button
             type="button"
             onClick={toggleTheme}
             aria-label={theme === "dark" ? t.nav.themeLight : t.nav.themeDark}
-            className="flex items-center justify-center w-10 h-10 border border-border bg-bg-elevated/50 text-fg-muted hover:text-accent hover:border-accent/40 rounded-sm transition-colors active:scale-95"
+            className="flex items-center justify-center w-9 h-9 border border-border bg-bg-elevated/50 text-fg-muted hover:text-accent hover:border-accent/40 rounded-md transition-colors active:scale-95 cursor-pointer"
           >
-            {theme === "dark" ? <IconSun size={16} /> : <IconMoon size={16} />}
+            {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
           </button>
 
+          {/* Language Selector */}
           <div className="relative" ref={dropdownRef}>
             <button
               onClick={() => setIsDropdownOpen(!isDropdownOpen)}
-              className="flex items-center gap-2 font-mono text-xs text-fg-muted hover:text-accent transition-colors uppercase border border-border bg-bg-elevated/50 px-3.5 py-2.5 rounded-sm cursor-pointer select-none active:scale-95"
+              className="flex items-center gap-2 font-mono text-xs text-fg-muted hover:text-accent transition-colors uppercase border border-border bg-bg-elevated/50 px-3 py-2 rounded-md cursor-pointer select-none active:scale-95"
             >
-              <IconGlobe size={14} className="text-accent" />
+              <Globe size={14} className="text-accent" />
               <span>{language}</span>
-              <IconChevronDown
+              <ChevronDown
                 size={12}
                 className={`text-fg-subtle transition-transform duration-200 ${
                   isDropdownOpen ? "rotate-180" : ""
@@ -151,7 +161,7 @@ export default function Navbar() {
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: 6, scale: 0.95 }}
                   transition={{ duration: 0.15, ease: "easeOut" }}
-                  className="absolute right-0 mt-1.5 w-28 bg-bg-elevated/95 backdrop-blur-md border border-border rounded-sm py-1 z-50 shadow-2xl origin-top-right"
+                  className="absolute right-0 mt-1.5 w-28 bg-bg-elevated/95 backdrop-blur-md border border-border rounded-md py-1 z-50 shadow-2xl origin-top-right"
                 >
                   {(["en", "vi", "ru"] as const).map((lang) => (
                     <button
@@ -177,16 +187,18 @@ export default function Navbar() {
             </AnimatePresence>
           </div>
 
+          {/* Get in touch */}
           <a
             href="#contact"
             onClick={(e) => handleLinkClick(e, "#contact")}
-            className="flex items-center gap-2.5 font-mono text-xs text-accent px-5 py-3 border border-accent/30 rounded-sm bg-accent-soft hover:bg-accent hover:text-accent-fg transition-all duration-200 active:scale-95 font-semibold"
+            className="flex items-center gap-2 font-mono text-xs text-accent px-4 py-2 border border-accent/30 rounded-md bg-accent-soft hover:bg-accent hover:text-accent-fg transition-all duration-200 active:scale-95 font-semibold"
           >
-            <IconTerminal size={14} />
+            <MessageSquare size={13} />
             <span>{t.nav.btnContact}</span>
           </a>
         </div>
 
+        {/* Mobile Toggle */}
         <div className="md:hidden flex items-center gap-2">
           <button
             type="button"
@@ -194,18 +206,19 @@ export default function Navbar() {
             aria-label={theme === "dark" ? t.nav.themeLight : t.nav.themeDark}
             className="text-fg-muted hover:text-accent transition-colors p-1"
           >
-            {theme === "dark" ? <IconSun size={18} /> : <IconMoon size={18} />}
+            {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
           </button>
           <button
             onClick={() => setIsOpen(!isOpen)}
             className="text-fg-muted hover:text-accent transition-colors cursor-pointer"
             aria-label="Toggle Menu"
           >
-            {isOpen ? <IconX size={20} /> : <IconMenu2 size={20} />}
+            {isOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
         </div>
       </div>
 
+      {/* Mobile Drawer */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
@@ -215,7 +228,7 @@ export default function Navbar() {
             transition={{ duration: 0.2, ease: "easeInOut" }}
             className="md:hidden bg-bg-elevated border-b border-border overflow-hidden"
           >
-            <div className="flex flex-col px-6 py-6 gap-6">
+            <div className="flex flex-col px-6 py-6 gap-5">
               {links.map((link) => {
                 const isActive = activeSection === link.href.substring(1);
                 const label = t.nav[link.key];
@@ -232,16 +245,29 @@ export default function Navbar() {
                   </a>
                 );
               })}
-              <a
-                href="#contact"
-                onClick={(e) => handleLinkClick(e, "#contact")}
-                className="flex items-center justify-center gap-2 font-mono text-xs text-accent py-3 border border-accent/30 rounded bg-accent-soft hover:bg-accent hover:text-accent-fg transition-all active:scale-95"
-              >
-                <IconTerminal size={12} />
-                <span>{t.nav.btnContact}</span>
-              </a>
 
-              <div className="flex flex-col gap-2 border-t border-border pt-4 mt-2">
+              <div className="flex gap-2 pt-2">
+                <a
+                  href="/cv/TranAnhDuc_CV.pdf"
+                  target="_blank"
+                  rel="noreferrer"
+                  download="TranAnhDuc_Backend_Developer_CV.pdf"
+                  className="flex-1 flex items-center justify-center gap-2 font-mono text-xs text-fg py-2.5 border border-border rounded-md bg-bg hover:border-accent/40"
+                >
+                  <FileText size={14} className="text-accent" />
+                  <span>CV (PDF)</span>
+                </a>
+                <a
+                  href="#contact"
+                  onClick={(e) => handleLinkClick(e, "#contact")}
+                  className="flex-1 flex items-center justify-center gap-2 font-mono text-xs text-accent py-2.5 border border-accent/30 rounded-md bg-accent-soft"
+                >
+                  <MessageSquare size={13} />
+                  <span>{t.nav.btnContact}</span>
+                </a>
+              </div>
+
+              <div className="flex flex-col gap-2 border-t border-border pt-4 mt-1">
                 <button
                   onClick={() => setIsMobileDropdownOpen(!isMobileDropdownOpen)}
                   className="flex items-center justify-between w-full font-mono text-[10px] text-fg-subtle uppercase tracking-widest cursor-pointer select-none"
@@ -249,7 +275,7 @@ export default function Navbar() {
                   <span>locale</span>
                   <div className="flex items-center gap-1 text-accent">
                     <span>{language}</span>
-                    <IconChevronDown
+                    <ChevronDown
                       size={10}
                       className={`transition-transform duration-200 ${
                         isMobileDropdownOpen ? "rotate-180" : ""

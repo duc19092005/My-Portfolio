@@ -1,11 +1,12 @@
-import {
-  IconArrowRight,
-  IconSparkles,
-  IconCpu,
-  IconShieldLock,
-  IconMail,
-  IconLayersSubtract,
-} from "@tabler/icons-react";
+﻿import {
+  ArrowRight,
+  Sparkles,
+  Cpu,
+  ShieldCheck,
+  Mail,
+  Layers,
+  FileDown,
+} from "lucide-react";
 import { useLanguage } from "../context/LanguageContext";
 import ScrollReveal from "./ScrollReveal";
 
@@ -50,7 +51,7 @@ export default function Hero() {
         <ScrollReveal delay={0.05}>
           <div className="border border-border bg-bg-elevated/90 hover:border-border-strong transition-all duration-300 rounded-xl p-8 sm:p-12 md:p-14 shadow-xs">
             <div className="flex items-center gap-2 mb-4">
-              <IconSparkles size={18} className="text-accent" />
+              <Sparkles size={18} className="text-accent" />
               <span className="font-mono text-xs text-accent font-bold tracking-widest uppercase">
                 {t.hero.subtitle}
               </span>
@@ -69,17 +70,29 @@ export default function Hero() {
               <a
                 href="#projects"
                 onClick={(e) => handleScrollClick(e, "#projects")}
-                className="inline-flex items-center gap-2.5 bg-invert text-invert-fg hover:opacity-90 transition-all px-7 py-3.5 rounded-lg font-semibold text-sm shadow-sm group"
+                className="inline-flex items-center gap-2.5 bg-invert text-invert-fg hover:opacity-90 transition-all px-7 py-3.5 rounded-lg font-semibold text-sm shadow-sm group cursor-pointer"
               >
                 <span>{t.hero.btnProjects}</span>
-                <IconArrowRight size={17} className="transition-transform group-hover:translate-x-1" />
+                <ArrowRight size={17} className="transition-transform group-hover:translate-x-1" />
               </a>
+
+              <a
+                href="/cv/TranAnhDuc_CV.pdf"
+                target="_blank"
+                rel="noreferrer"
+                download="TranAnhDuc_Backend_Developer_CV.pdf"
+                className="inline-flex items-center gap-2 border border-accent/40 hover:border-accent bg-accent-soft text-accent transition-all px-6 py-3.5 rounded-lg font-semibold text-sm shadow-xs"
+              >
+                <FileDown size={17} />
+                <span>{t.hero.btnDownloadCV || "Tải CV (PDF)"}</span>
+              </a>
+
               <a
                 href="#contact"
                 onClick={(e) => handleScrollClick(e, "#contact")}
-                className="inline-flex items-center gap-2 border border-border hover:border-border-strong bg-bg text-fg transition-colors px-6 py-3.5 rounded-lg font-medium text-sm"
+                className="inline-flex items-center gap-2 border border-border hover:border-border-strong bg-bg text-fg transition-colors px-6 py-3.5 rounded-lg font-medium text-sm cursor-pointer"
               >
-                <IconMail size={16} className="text-accent" />
+                <Mail size={16} className="text-accent" />
                 <span>{t.hero.btnContact}</span>
               </a>
             </div>
@@ -87,15 +100,15 @@ export default function Hero() {
             {/* Core Pillars */}
             <div className="flex flex-wrap gap-2.5 pt-8 border-t border-border/80">
               <span className="inline-flex items-center gap-2 font-mono text-xs text-fg bg-bg px-3 py-1.5 rounded-md border border-border">
-                <IconLayersSubtract size={14} className="text-accent" />
+                <Layers size={14} className="text-accent" />
                 {t.hero.badgeArchitecture}
               </span>
               <span className="inline-flex items-center gap-2 font-mono text-xs text-fg bg-bg px-3 py-1.5 rounded-md border border-border">
-                <IconCpu size={14} className="text-accent" />
+                <Cpu size={14} className="text-accent" />
                 {t.hero.badgePerformance}
               </span>
               <span className="inline-flex items-center gap-2 font-mono text-xs text-fg bg-bg px-3 py-1.5 rounded-md border border-border">
-                <IconShieldLock size={14} className="text-accent" />
+                <ShieldCheck size={14} className="text-accent" />
                 {t.hero.badgeSecurity}
               </span>
             </div>
@@ -105,5 +118,3 @@ export default function Hero() {
     </section>
   );
 }
-
-

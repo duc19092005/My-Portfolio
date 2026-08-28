@@ -8,7 +8,8 @@ export const translations = {
       "contact": "Contact",
       "btnContact": "Get in touch",
       "themeLight": "Light mode",
-      "themeDark": "Dark mode"
+      "themeDark": "Dark mode",
+      "btnCV": "CV (PDF)"
     },
     "hero": {
       "statusPill": "Looking for Backend Developer Intern opportunities",
@@ -27,7 +28,8 @@ export const translations = {
       "stat3Label": "Data privacy on-chain",
       "badgeArchitecture": "Clean Code Structure",
       "badgePerformance": "APIs & Databases",
-      "badgeSecurity": "Testing & Fundamentals"
+      "badgeSecurity": "Testing & Fundamentals",
+      "btnDownloadCV": "Download CV (PDF)"
     },
     "about": {
       "eyebrow": "A BIT ABOUT ME",
@@ -162,7 +164,8 @@ export const translations = {
       "btnSending": "Sending...",
       "btnSuccess": "Message Sent!",
       "msgSuccess": "Thank you for reaching out! I will get back to you as soon as I can.",
-      "msgError": "Please fill in all required fields."
+      "msgError": "Please fill in all required fields.",
+      "btnDownloadCV": "Download CV (PDF)"
     },
     "footer": {
       "about": "About",
@@ -188,7 +191,8 @@ export const translations = {
       "contact": "Liên hệ",
       "btnContact": "Gửi lời nhắn",
       "themeLight": "Giao diện sáng",
-      "themeDark": "Giao diện tối"
+      "themeDark": "Giao diện tối",
+      "btnCV": "CV (PDF)"
     },
     "hero": {
       "statusPill": "Đang tìm kiếm cơ hội thực tập Backend Developer",
@@ -207,7 +211,8 @@ export const translations = {
       "stat3Label": "Mã hóa dữ liệu bệnh nhân",
       "badgeArchitecture": "Cấu trúc code rõ ràng",
       "badgePerformance": "API & Cơ sở dữ liệu",
-      "badgeSecurity": "Kiểm thử & Bảo mật cơ bản"
+      "badgeSecurity": "Kiểm thử & Bảo mật cơ bản",
+      "btnDownloadCV": "Tải CV (PDF)"
     },
     "about": {
       "eyebrow": "ĐÔI NÉT VỀ MÌNH",
@@ -342,7 +347,8 @@ export const translations = {
       "btnSending": "Đang gửi...",
       "btnSuccess": "Đã gửi thành công!",
       "msgSuccess": "Cảm ơn bạn đã nhắn tin! Mình sẽ kiểm tra và phản hồi sớm.",
-      "msgError": "Bạn vui lòng điền đủ thông tin giúp mình nhé."
+      "msgError": "Bạn vui lòng điền đủ thông tin giúp mình nhé.",
+      "btnDownloadCV": "Tải CV (PDF)"
     },
     "footer": {
       "about": "Về mình",
@@ -368,7 +374,8 @@ export const translations = {
       "contact": "Контакты",
       "btnContact": "Написать мне",
       "themeLight": "Светлая тема",
-      "themeDark": "Тёмная тема"
+      "themeDark": "Тёмная тема",
+      "btnCV": "Резюме (PDF)"
     },
     "hero": {
       "statusPill": "Ищу стажировку на позицию Backend-разработчика",
@@ -387,7 +394,8 @@ export const translations = {
       "stat3Label": "Защита данных на блокчейне",
       "badgeArchitecture": "Понятная структура кода",
       "badgePerformance": "API и базы данных",
-      "badgeSecurity": "Тестирование и основы"
+      "badgeSecurity": "Тестирование и основы",
+      "btnDownloadCV": "Скачать резюме (PDF)"
     },
     "about": {
       "eyebrow": "НЕМНОГО О СЕБЕ",
@@ -522,7 +530,8 @@ export const translations = {
       "btnSending": "Отправка...",
       "btnSuccess": "Отправлено!",
       "msgSuccess": "Спасибо за сообщение! Я постараюсь ответить в ближайшее время.",
-      "msgError": "Пожалуйста, заполните все обязательные поля."
+      "msgError": "Пожалуйста, заполните все обязательные поля.",
+      "btnDownloadCV": "Скачать резюме (PDF)"
     },
     "footer": {
       "about": "Обо мне",
