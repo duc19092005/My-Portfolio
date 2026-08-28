@@ -43,7 +43,7 @@ export const translations = {
       "timelineItems": [
         {
           "date": "05/2026 - 08/2026",
-          "title": "AI Medical Audit System (Graduation Thesis)",
+          "title": "Blockchain-Verifiable AI Diagnostic Storage (Graduation Thesis)",
           "desc": "Built a backend system in NestJS to log and verify AI diagnostic suggestions and doctor approvals, using Merkle Trees to batch logs and IPFS with encryption for patient privacy."
         },
         {
@@ -113,7 +113,7 @@ export const translations = {
       "videoLink": "Demo Video",
       "items": {
         "kltn": {
-          "title": "AI HEALTHCARE AUDIT PLATFORM",
+          "title": "BLOCKCHAIN-VERIFIABLE AI DIAGNOSTIC STORAGE PLATFORM",
           "role": "Backend & Blockchain Developer (Graduation Thesis)",
           "desc": [
             "Built a backend system for my university thesis to keep an immutable audit log of AI-assisted clinical diagnoses and doctor approvals.",
@@ -223,7 +223,7 @@ export const translations = {
       "timelineItems": [
         {
           "date": "05/2026 - 08/2026",
-          "title": "Đồ án tốt nghiệp: Hệ thống lưu vết chẩn đoán y tế AI",
+          "title": "Đồ án tốt nghiệp: Hệ Thống Lưu Trữ Kết Quả Chẩn Đoán AI Có Khả Năng Kiểm Chứng Bằng Blockchain",
           "desc": "Xây dựng backend bằng NestJS và thử nghiệm dùng smart contract Solidity, cây Merkle để gom log chẩn đoán và mã hóa IPFS bảo vệ dữ liệu bệnh nhân."
         },
         {
@@ -293,7 +293,7 @@ export const translations = {
       "videoLink": "Xem video demo",
       "items": {
         "kltn": {
-          "title": "HỆ THỐNG LƯU VẾT CHẨN ĐOÁN Y TẾ AI",
+          "title": "HỆ THỐNG LƯU TRỮ KẾT QUẢ CHẨN ĐOÁN AI CÓ KHẢ NĂNG KIỂM CHỨNG BẰNG BLOCKCHAIN",
           "role": "Lập trình viên Backend & Blockchain (Đồ án tốt nghiệp)",
           "desc": [
             "Xây dựng backend cho đồ án tốt nghiệp giúp ghi lại lịch sử chẩn đoán y tế có AI hỗ trợ và xác nhận của bác sĩ.",
@@ -403,7 +403,7 @@ export const translations = {
       "timelineItems": [
         {
           "date": "05/2026 - 08/2026",
-          "title": "Система аудита медицинской ИИ-диагностики (Дипломный проект)",
+          "title": "Хранение результатов ИИ-диагностики с верификацией на блокчейне (Диплом)",
           "desc": "Разработка backend на NestJS для фиксации результатов диагностики и решений врачей с использованием деревьев Меркла для объединения записей и шифрования IPFS."
         },
         {
@@ -473,7 +473,7 @@ export const translations = {
       "videoLink": "Видео-демо",
       "items": {
         "kltn": {
-          "title": "ПЛАТФОРМА АУДИТА МЕДИЦИНСКОЙ ИИ-ДИАГНОСТИКИ",
+          "title": "ПЛАТФОРМА ХРАНЕНИЯ РЕЗУЛЬТАТОВ ИИ-ДИАГНОСТИКИ С ВЕРИФИКАЦИЕЙ НА БЛОКЧЕЙНЕ",
           "role": "Backend & Blockchain разработчик (Дипломный проект)",
           "desc": [
             "Разработал backend для дипломного проекта для сохранения истории диагнозов с участием ИИ и подтверждений врачей.",
