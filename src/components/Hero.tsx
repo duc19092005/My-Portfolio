@@ -1,4 +1,4 @@
-﻿import {
+import {
   ArrowRight,
   Sparkles,
   Cpu,
@@ -77,10 +77,10 @@ export default function Hero() {
               </a>
 
               <a
-                href="/cv/TranAnhDuc_CV.pdf"
+                href="/cv/TranAnhDuc_Software_Engineer.pdf"
                 target="_blank"
                 rel="noreferrer"
-                download="TranAnhDuc_Backend_Developer_CV.pdf"
+                download="TranAnhDuc_Software_Engineer.pdf"
                 className="inline-flex items-center gap-2 border border-accent/40 hover:border-accent bg-accent-soft text-accent transition-all px-6 py-3.5 rounded-lg font-semibold text-sm shadow-xs"
               >
                 <FileDown size={17} />

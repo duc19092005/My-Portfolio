@@ -117,10 +117,10 @@ export default function Contact() {
               <span>GitHub</span>
             </a>
             <a
-              href="/cv/TranAnhDuc_CV.pdf"
+              href="/cv/TranAnhDuc_Software_Engineer.pdf"
               target="_blank"
               rel="noreferrer"
-              download="TranAnhDuc_Backend_Developer_CV.pdf"
+              download="TranAnhDuc_Software_Engineer.pdf"
               className="inline-flex items-center gap-2 px-3.5 py-2.5 border border-accent/40 rounded-md hover:border-accent bg-accent-soft text-accent transition-colors text-xs font-mono font-semibold"
               aria-label="Download CV"
             >

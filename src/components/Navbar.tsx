@@ -1,4 +1,4 @@
-﻿import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef } from "react";
 import {
   Sun,
   Moon,
@@ -117,12 +117,12 @@ export default function Navbar() {
         <div className="hidden md:flex items-center gap-3">
           {/* CV Direct Button */}
           <a
-            href="/cv/TranAnhDuc_CV.pdf"
+            href="/cv/TranAnhDuc_Software_Engineer.pdf"
             target="_blank"
             rel="noreferrer"
             className="flex items-center gap-1.5 font-mono text-xs text-fg-muted hover:text-accent px-3 py-2 border border-border rounded-md bg-bg-elevated/60 hover:border-accent/40 transition-all duration-200"
             aria-label="Download CV"
-            download="TranAnhDuc_Backend_Developer_CV.pdf"
+            download="TranAnhDuc_Software_Engineer.pdf"
           >
             <FileText size={14} className="text-accent" />
             <span>CV</span>
@@ -248,10 +248,10 @@ export default function Navbar() {
 
               <div className="flex gap-2 pt-2">
                 <a
-                  href="/cv/TranAnhDuc_CV.pdf"
+                  href="/cv/TranAnhDuc_Software_Engineer.pdf"
                   target="_blank"
                   rel="noreferrer"
-                  download="TranAnhDuc_Backend_Developer_CV.pdf"
+                  download="TranAnhDuc_Software_Engineer.pdf"
                   className="flex-1 flex items-center justify-center gap-2 font-mono text-xs text-fg py-2.5 border border-border rounded-md bg-bg hover:border-accent/40"
                 >
                   <FileText size={14} className="text-accent" />
