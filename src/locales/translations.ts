@@ -61,7 +61,7 @@ export const translations = {
         {
           "date": "2023 - 2027",
           "title": "Software Engineering Major",
-          "desc": "HUFLIT University: Learning fundamental computer science topics including Data Structures, Algorithms, OOP, Database Systems, and Software Design."
+          "desc": "HUFLIT University (138/141 credits completed): Learning fundamental computer science topics including Data Structures, Algorithms, OOP, Database Systems, and Software Design."
         }
       ]
     },
@@ -244,7 +244,7 @@ export const translations = {
         {
           "date": "2023 - 2027",
           "title": "Đại học HUFLIT (2023 - 2027)",
-          "desc": "Học các kiến thức nền tảng về cấu trúc dữ liệu, giải thuật, lập trình hướng đối tượng và cơ sở dữ liệu."
+          "desc": "Đã hoàn thành 138/141 tín chỉ. Học các kiến thức nền tảng về cấu trúc dữ liệu, giải thuật, lập trình hướng đối tượng và cơ sở dữ liệu."
         }
       ]
     },
@@ -427,7 +427,7 @@ export const translations = {
         {
           "date": "2023 - 2027",
           "title": "Программная инженерия",
-          "desc": "Университет HUFLIT: Изучение алгоритмов, структур данных, ООП, проектирования баз данных и архитектуры ПО."
+          "desc": "Университет HUFLIT (завершено 138/141 кредитов): Изучение алгоритмов, структур данных, ООП, проектирования баз данных и архитектуры ПО."
         }
       ]
     },

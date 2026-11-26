@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Mail, MapPin, Send, MessageSquare, CheckCircle2, AlertCircle, FileDown } from "lucide-react";
 import { useLanguage } from "../context/LanguageContext";
 import ScrollReveal from "./ScrollReveal";
+import SectionHeader from "./SectionHeader";
 
 const WEB3FORMS_KEY = import.meta.env.VITE_WEB3FORMS_KEY || "";
 
@@ -58,18 +59,14 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="py-24 max-w-7xl mx-auto px-6 md:px-12 snap-start scroll-mt-[88px] bg-transparent transition-colors duration-300"
+      className="py-24 bg-bg-elevated/85 border-t border-border snap-start scroll-mt-[88px] transition-colors duration-300"
     >
+      <div className="max-w-7xl mx-auto px-6 md:px-12">
+      <SectionHeader index="06" eyebrow={t.contact.eyebrow} title={t.contact.title} />
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Left Side (Span 5) */}
         <ScrollReveal className="lg:col-span-5 flex flex-col justify-between h-full">
           <div>
-            <span className="font-mono text-xs text-accent tracking-widest block mb-2 uppercase font-bold">
-              {t.contact.eyebrow}
-            </span>
-            <h2 className="font-sans text-3xl sm:text-4xl font-extrabold text-fg mb-4 uppercase tracking-wide">
-              {t.contact.title}
-            </h2>
             <p className="font-sans text-sm sm:text-base text-fg-muted mb-8 leading-relaxed">
               {t.contact.subtext}
             </p>
@@ -215,6 +212,7 @@ export default function Contact() {
             </form>
           </div>
         </ScrollReveal>
+      </div>
       </div>
     </section>
   );

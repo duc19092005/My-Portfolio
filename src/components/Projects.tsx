@@ -9,9 +9,10 @@ import {
   IconLayoutGrid,
   IconArrowsMaximize,
 } from "@tabler/icons-react";
-import { motion } from "motion/react";
 import { useLanguage } from "../context/LanguageContext";
 import ScrollReveal from "./ScrollReveal";
+import SectionHeader from "./SectionHeader";
+import SpotlightCard from "./SpotlightCard";
 import ProjectDetailModal from "./ProjectDetailModal";
 import {
   FLAGSHIP_PROFILES,
@@ -19,59 +20,64 @@ import {
   type FlagshipProfile,
 } from "../data/repoProfiles";
 
+const PROJECTS_UI = {
+  vi: {
+    sectionTitle: "2 Dự Án Trọng Tâm & Hệ Sinh Thái GitHub",
+    viewAllRepos: "Xem tất cả 9 repositories",
+    viewArchitecture: "Xem Kiến Trúc & Case Study",
+    moreReposTitle: "Các Repositories Khác Trên GitHub",
+  },
+  en: {
+    sectionTitle: "2 Flagship Profiles & GitHub Ecosystem",
+    viewAllRepos: "View all 9 repositories",
+    viewArchitecture: "View Architecture & Case Study",
+    moreReposTitle: "More Repositories on GitHub",
+  },
+  ru: {
+    sectionTitle: "2 Флагманских Проекта и Экосистема GitHub",
+    viewAllRepos: "Смотреть все 9 репозиториев",
+    viewArchitecture: "Архитектура и Case Study",
+    moreReposTitle: "Другие Репозитории на GitHub",
+  },
+} as const;
+
 export default function Projects() {
   const { language, t } = useLanguage();
   const [selectedProfile, setSelectedProfile] = useState<FlagshipProfile | null>(null);
+  const ui = PROJECTS_UI[language];
 
   return (
     <section
       id="projects"
-      className="py-24 max-w-7xl mx-auto px-6 md:px-12 snap-start scroll-mt-[88px] bg-transparent"
+      className="py-24 bg-bg-elevated/85 border-y border-border snap-start scroll-mt-[88px] transition-colors duration-300"
     >
-      {/* Section Header */}
-      <ScrollReveal className="mb-12 text-left">
-        <span className="font-mono text-xs text-accent tracking-widest block mb-2 uppercase font-bold">
-          {t.projects.eyebrow}
-        </span>
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-          <h2 className="font-sans text-3xl sm:text-4xl font-extrabold text-fg uppercase tracking-wide">
-            {language === "vi"
-              ? "2 Dự Án Trọng Tâm & Hệ Sinh Thái GitHub"
-              : "2 Flagship Profiles & GitHub Ecosystem"}
-          </h2>
+      <div className="max-w-7xl mx-auto px-6 md:px-12">
+      <SectionHeader
+        index="04"
+        eyebrow={t.projects.eyebrow}
+        title={ui.sectionTitle}
+        rightSlot={
           <a
             href="https://github.com/duc19092005?tab=repositories"
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-2 font-mono text-xs text-fg-muted hover:text-accent transition-colors"
+            className="inline-flex items-center gap-2 font-mono text-xs text-fg-muted hover:text-accent transition-colors shrink-0"
           >
             <IconBrandGithub size={15} />
-            <span>
-              {language === "vi" ? "Xem tất cả 9 repositories" : "View all 9 repositories"}
-            </span>
+            <span>{ui.viewAllRepos}</span>
             <IconExternalLink size={13} />
           </a>
-        </div>
-      </ScrollReveal>
+        }
+      />
 
       {/* 2 Flagship Profiles (KLTN & Galaxiad Cinema Core) */}
       <div className="space-y-8 mb-14">
         {FLAGSHIP_PROFILES.map((profile, idx) => {
-          const content = language === "vi" ? profile.vi : profile.en;
-          const isCyan = profile.accentColor === "cyan";
+          const content = profile[language];
 
           return (
             <ScrollReveal key={profile.id} delay={idx * 0.08}>
-              <div className="relative border border-border/90 hover:border-border-strong bg-bg-elevated/75 backdrop-blur-xl transition-all duration-300 rounded-2xl p-7 md:p-9 shadow-md group overflow-hidden">
-                {/* Subtle looping accent light sweep */}
-                <motion.div
-                  aria-hidden="true"
-                  className={`absolute -top-24 -right-24 w-72 h-72 rounded-full blur-3xl pointer-events-none -z-10 ${
-                    isCyan ? "bg-accent/10" : "bg-emerald-500/10"
-                  }`}
-                  animate={{ scale: [1, 1.15, 1], opacity: [0.55, 0.85, 0.55] }}
-                  transition={{ duration: 6 + idx * 1.5, repeat: Infinity, ease: "easeInOut" }}
-                />
+              <SpotlightCard className="border border-border hover:border-accent/60 bg-bg transition-all duration-300 rounded-2xl p-7 md:p-9 shadow-sm group">
 
                 {/* Top Meta Bar */}
                 <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
@@ -163,11 +169,7 @@ export default function Projects() {
                         className="inline-flex items-center justify-center gap-2 w-full font-mono text-xs bg-invert text-invert-fg hover:opacity-90 transition-opacity px-4 py-2.5 rounded-lg font-semibold cursor-pointer"
                       >
                         <IconArrowsMaximize size={15} />
-                        <span>
-                          {language === "vi"
-                            ? "Xem Kiến Trúc & Case Study"
-                            : "View Architecture & Case Study"}
-                        </span>
+                        <span>{ui.viewArchitecture}</span>
                       </button>
 
                       <div className="flex flex-wrap gap-2">
@@ -196,7 +198,7 @@ export default function Projects() {
                     </div>
                   </div>
                 </div>
-              </div>
+              </SpotlightCard>
             </ScrollReveal>
           );
         })}
@@ -207,16 +209,14 @@ export default function Projects() {
         <div className="flex items-center gap-2 mb-5">
           <IconLayoutGrid size={16} className="text-accent" />
           <h3 className="font-mono text-xs font-bold uppercase tracking-widest text-fg">
-            {language === "vi"
-              ? "Các Repositories Khác Trên GitHub"
-              : "More Repositories on GitHub"}
+            {ui.moreReposTitle}
           </h3>
         </div>
       </ScrollReveal>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
         {SECONDARY_REPOS.map((repo, idx) => {
-          const repoCopy = language === "vi" ? repo.vi : repo.en;
+          const repoCopy = repo[language];
           return (
             <ScrollReveal key={repo.name} delay={0.05 * (idx + 1)}>
               <div className="border border-border/90 bg-bg-elevated/70 backdrop-blur-md hover:border-border-strong transition-all duration-300 rounded-xl p-6 flex flex-col justify-between h-full group shadow-xs">
@@ -228,7 +228,7 @@ export default function Projects() {
                     <div className="flex items-center gap-2">
                       {repo.badge && (
                         <span className="font-mono text-[10px] text-emerald-500 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded">
-                          {language === "vi" ? repo.badge.vi : repo.badge.en}
+                          {repo.badge[language]}
                         </span>
                       )}
                       <span className="font-mono text-[11px] text-fg-subtle">{repo.language}</span>
@@ -278,6 +278,7 @@ export default function Projects() {
         profile={selectedProfile}
         onClose={() => setSelectedProfile(null)}
       />
+      </div>
     </section>
   );
 }

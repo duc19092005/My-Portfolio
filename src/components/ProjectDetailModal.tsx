@@ -18,8 +18,33 @@ interface ProjectDetailModalProps {
   onClose: () => void;
 }
 
+const MODAL_UI = {
+  vi: {
+    problem: "Bài toán đặt ra",
+    solution: "Giải pháp kiến trúc",
+    flow: "Luồng Kiến Trúc Hệ Thống (End-to-End Flow)",
+    highlights: "Điểm nhấn kỹ thuật",
+    liveDemo: "Mở Live Demo",
+  },
+  en: {
+    problem: "The Problem",
+    solution: "Architectural Solution",
+    flow: "System Architecture Flow",
+    highlights: "Engineering Highlights",
+    liveDemo: "Open Live Demo",
+  },
+  ru: {
+    problem: "Постановка задачи",
+    solution: "Архитектурное решение",
+    flow: "Поток архитектуры системы (End-to-End)",
+    highlights: "Ключевые технические решения",
+    liveDemo: "Открыть Live Demo",
+  },
+} as const;
+
 export default function ProjectDetailModal({ profile, onClose }: ProjectDetailModalProps) {
   const { language } = useLanguage();
+  const ui = MODAL_UI[language];
 
   useEffect(() => {
     if (!profile) return;
@@ -34,7 +59,7 @@ export default function ProjectDetailModal({ profile, onClose }: ProjectDetailMo
     };
   }, [profile, onClose]);
 
-  const content = profile ? (language === "vi" ? profile.vi : profile.en) : null;
+  const content = profile ? profile[language] : null;
 
   return (
     <AnimatePresence>
@@ -104,7 +129,7 @@ export default function ProjectDetailModal({ profile, onClose }: ProjectDetailMo
               <div className="rounded-xl border border-border bg-bg/60 p-5">
                 <div className="flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-amber-500 mb-2">
                   <ShieldAlert size={15} />
-                  <span>{language === "vi" ? "Bài toán đặt ra" : "The Problem"}</span>
+                  <span>{ui.problem}</span>
                 </div>
                 <p className="text-sm leading-relaxed text-fg-muted">{content.problem}</p>
               </div>
@@ -112,7 +137,7 @@ export default function ProjectDetailModal({ profile, onClose }: ProjectDetailMo
               <div className="rounded-xl border border-accent/30 bg-accent-soft/40 p-5">
                 <div className="flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-accent mb-2">
                   <Sparkles size={15} />
-                  <span>{language === "vi" ? "Giải pháp kiến trúc" : "Architectural Solution"}</span>
+                  <span>{ui.solution}</span>
                 </div>
                 <p className="text-sm leading-relaxed text-fg">{content.solution}</p>
               </div>
@@ -122,11 +147,7 @@ export default function ProjectDetailModal({ profile, onClose }: ProjectDetailMo
             <div className="mb-8">
               <div className="flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-fg mb-4">
                 <Layers size={15} className="text-accent" />
-                <span>
-                  {language === "vi"
-                    ? "Luồng Kiến Trúc Hệ Thống (End-to-End Flow)"
-                    : "System Architecture Flow"}
-                </span>
+                <span>{ui.flow}</span>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
@@ -155,7 +176,7 @@ export default function ProjectDetailModal({ profile, onClose }: ProjectDetailMo
             {/* Key Engineering Highlights */}
             <div className="mb-8">
               <h4 className="font-mono text-xs font-bold uppercase tracking-wider text-fg mb-3">
-                {language === "vi" ? "Điểm nhấn kỹ thuật" : "Engineering Highlights"}
+                {ui.highlights}
               </h4>
               <ul className="space-y-2.5">
                 {content.highlights.map((item) => (
@@ -211,7 +232,7 @@ export default function ProjectDetailModal({ profile, onClose }: ProjectDetailMo
                   className="inline-flex items-center gap-2 font-mono text-xs font-semibold px-4 py-2.5 rounded-lg bg-accent text-accent-fg hover:opacity-90 transition-opacity"
                 >
                   <ExternalLink size={15} />
-                  <span>{language === "vi" ? "Mở Live Demo" : "Open Live Demo"}</span>
+                  <span>{ui.liveDemo}</span>
                 </a>
               )}
             </div>

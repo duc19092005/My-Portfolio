@@ -8,7 +8,7 @@ export default function Achievements() {
   return (
     <section
       id="achievements"
-      className="py-24 bg-bg-elevated/30 backdrop-blur-[2px] border-y border-border/70 relative snap-start scroll-mt-[88px] transition-colors duration-300"
+      className="py-24 bg-transparent relative snap-start scroll-mt-[88px] transition-colors duration-300"
     >
       <div className="max-w-7xl mx-auto px-6 md:px-12 flex justify-center">
         <ScrollReveal>
@@ -18,7 +18,7 @@ export default function Achievements() {
             </div>
 
             <span className="font-mono text-xs text-accent tracking-widest block mb-2 uppercase font-bold">
-              {t.achievements.eyebrow}
+              05 · {t.achievements.eyebrow}
             </span>
 
             <h3 className="font-sans text-2xl md:text-3xl font-extrabold text-fg mb-2 uppercase tracking-wide">

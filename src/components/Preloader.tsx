@@ -93,7 +93,7 @@ export default function Preloader({ onComplete }: PreloaderProps) {
             {/* Progress Track */}
             <div className="h-2 w-full rounded-full bg-bg-muted border border-border overflow-hidden">
               <motion.div
-                className="h-full rounded-full bg-gradient-to-r from-accent via-sky-400 to-emerald-400"
+                className="h-full rounded-full bg-accent"
                 style={{ width: `${progress}%` }}
                 transition={{ ease: "linear", duration: 0.05 }}
               />

@@ -9,6 +9,20 @@ export interface TechLayer {
   items: string[];
 }
 
+export interface FlagshipProfileCopy {
+  badge: string;
+  title: string;
+  subtitle: string;
+  role: string;
+  summary: string;
+  problem: string;
+  solution: string;
+  highlights: string[];
+  metrics: { label: string; value: string }[];
+  architectureFlow: ArchitectureStep[];
+  techLayers: TechLayer[];
+}
+
 export interface FlagshipProfile {
   id: "kltn" | "cinema";
   repoName: string;
@@ -19,32 +33,9 @@ export interface FlagshipProfile {
   liveDemoUrl?: string;
   accentColor: "cyan" | "emerald";
   technologies: string[];
-  vi: {
-    badge: string;
-    title: string;
-    subtitle: string;
-    role: string;
-    summary: string;
-    problem: string;
-    solution: string;
-    highlights: string[];
-    metrics: { label: string; value: string }[];
-    architectureFlow: ArchitectureStep[];
-    techLayers: TechLayer[];
-  };
-  en: {
-    badge: string;
-    title: string;
-    subtitle: string;
-    role: string;
-    summary: string;
-    problem: string;
-    solution: string;
-    highlights: string[];
-    metrics: { label: string; value: string }[];
-    architectureFlow: ArchitectureStep[];
-    techLayers: TechLayer[];
-  };
+  vi: FlagshipProfileCopy;
+  en: FlagshipProfileCopy;
+  ru: FlagshipProfileCopy;
 }
 
 export interface SecondaryRepo {
@@ -52,9 +43,10 @@ export interface SecondaryRepo {
   code: string;
   language: string;
   url: string;
-  badge?: { vi: string; en: string };
+  badge?: { vi: string; en: string; ru: string };
   vi: { title: string; desc: string };
   en: { title: string; desc: string };
+  ru: { title: string; desc: string };
   tech: string[];
 }
 
@@ -174,6 +166,57 @@ export const FLAGSHIP_PROFILES: FlagshipProfile[] = [
           layer: "04 · On-Chain Proof",
           title: "Solidity 0.8 + Merkle Tree Checkpoint",
           detail: "Anchors Merkle Roots on-chain for trustless, third-party integrity verification.",
+        },
+      ],
+      techLayers: [
+        { category: "Frontend & Mobile", items: ["React", "Vite", "TypeScript", "Expo React Native"] },
+        { category: "Backend & Data", items: ["NestJS 10", "PostgreSQL", "Prisma", "Multi-AI Gateway"] },
+        { category: "Blockchain & Crypto", items: ["Solidity 0.8", "Hardhat", "Merkle Tree", "IPFS"] },
+        { category: "Quality & DevOps", items: ["308 Unit Tests", "Docker", "Hash Chain Audit"] },
+      ],
+    },
+    ru: {
+      badge: "Дипломная работа · Флагман #1",
+      title: "Платформа хранения ИИ-диагнозов с верификацией в Блокчейне",
+      subtitle: "Криптографический аудит ИИ-заключений на базе Merkle Proof и IPFS Self-Healing",
+      role: "Backend & Blockchain Архитектор",
+      summary:
+        "Сохраняет и криптографически подтверждает целостность медицинских диагнозов с участием ИИ (Claude, GPT, Gemini) с помощью Hash Chain, Merkle Tree, IPFS и смарт-контрактов Solidity.",
+      problem:
+        "Хранение подсказок ИИ и решений врачей только во внутренней БД не дает независимых доказательств от скрытых правок, а запись всех данных в блокчейн дорога и нарушает приватность.",
+      solution:
+        "Хеш-цепочки диагнозов объединяются в Merkle Tree с фиксацией Checkpoint в блокчейне, шифруются в IPFS и поддерживают автоматическое восстановление (Self-Healing).",
+      highlights: [
+        "308/308 Unit-тестов пройдено (100%) на стеке NestJS 10, Prisma и PostgreSQL.",
+        "Независимая проверка через Merkle Proof без прямого доступа к базе клиники.",
+        "Multi-AI Gateway фиксирует исходные рекомендации ИИ и итоговую подпись врача.",
+        "Полный цикл работы клиники: веб-портал (React + Vite) и мобильное приложение (Expo).",
+      ],
+      metrics: [
+        { label: "Unit-тесты", value: "308 / 308 (100%)" },
+        { label: "PII в сети", value: "Zero PII" },
+        { label: "Восстановление", value: "IPFS Self-Healing" },
+      ],
+      architectureFlow: [
+        {
+          layer: "01 · Web & Mobile",
+          title: "React + Vite & Expo Mobile",
+          detail: "Запись на прием, QR-регистрация, назначения и подпись диагноза врачом.",
+        },
+        {
+          layer: "02 · Core API & AI",
+          title: "NestJS 10 + Multi-AI Gateway",
+          detail: "Оркестрация подсказок Claude/GPT/Gemini и построение хеш-цепочек.",
+        },
+        {
+          layer: "03 · Off-Chain",
+          title: "PostgreSQL (Prisma) + IPFS",
+          detail: "Операционная БД и неизменяемые снимки IPFS для Self-Healing восстановления.",
+        },
+        {
+          layer: "04 · On-Chain Proof",
+          title: "Solidity 0.8 + Merkle Checkpoint",
+          detail: "Фиксация Merkle Root в смарт-контракте для независимой верификации.",
         },
       ],
       techLayers: [
@@ -311,6 +354,57 @@ export const FLAGSHIP_PROFILES: FlagshipProfile[] = [
         { category: "Storage & Infra", items: ["SQL Server", "Redis", "Docker", "Vercel"] },
       ],
     },
+    ru: {
+      badge: "Full-Stack + AI Агент · Флагман #2",
+      title: "Galaxiad Cinema Core — Платформа управления кинотеатром и ИИ",
+      subtitle: "6 ролей, блокировка мест в реальном времени и LangChain AI-консьерж",
+      role: "Full-Stack & Системный архитектор",
+      summary:
+        "Комплексная платформа для 6 ролей (Клиент, Кассир POS, Менеджер залов, Контент-менеджер, Управляющий, Админ) с WebSocket-бронированием мест и ИИ-агентом.",
+      problem:
+        "Работа кинотеатра требует мгновенной синхронизации схемы мест без двойных броней, оплаты VNPay, управления сменами и быстрого поиска сеансов для зрителей.",
+      solution:
+        "Бэкенд на ASP.NET Core 8 общается по gRPC с Python FastAPI (LangChain + DeepSeek + Qdrant), синхронизируя места через WebSocket + Redis и принимая оплату VNPay.",
+      highlights: [
+        "Онлайн-бронирование и POS-касса: блокировка мест по WebSocket и оплата VNPay.",
+        "Круглосуточный ИИ-чатбот (LangChain + DeepSeek LLM + Qdrant) для подбора фильмов и заказа билетов.",
+        "6 ролевых порталов, включая учет смен по распознаванию лиц и журнал аудита.",
+        "Живое демо интерфейса на React + TypeScript развернуто на Vercel.",
+      ],
+      metrics: [
+        { label: "Роли системы", value: "6 Roles + POS" },
+        { label: "AI-пайплайн", value: "gRPC + LangChain" },
+        { label: "Real-Time", value: "WebSocket + Redis" },
+      ],
+      architectureFlow: [
+        {
+          layer: "01 · Web & POS UI",
+          title: "React (Vite + TypeScript)",
+          detail: "Портал зрителя, живая карта зала и интерфейс кассира POS.",
+        },
+        {
+          layer: "02 · Core Backend",
+          title: "ASP.NET Core 8 + WebSocket",
+          detail: "Use cases, хабы блокировки мест в реальном времени и интеграция VNPay.",
+        },
+        {
+          layer: "03 · AI Microservice",
+          title: "FastAPI + LangChain + DeepSeek",
+          detail: "gRPC-мост из .NET в Python для ИИ-агента и семантического поиска Qdrant.",
+        },
+        {
+          layer: "04 · Data & Cache",
+          title: "SQL Server + Redis + Qdrant",
+          detail: "Транзакционная БД, кэш сессий и чата в Redis и векторная БД Qdrant.",
+        },
+      ],
+      techLayers: [
+        { category: "Frontend & POS", items: ["React", "TypeScript", "Vite", "WebSocket Client"] },
+        { category: "Core Backend (.NET)", items: ["C#", "ASP.NET Core 8", "gRPC", "VNPay"] },
+        { category: "AI Service (Python)", items: ["FastAPI", "LangChain", "DeepSeek LLM", "Qdrant"] },
+        { category: "Storage & Infra", items: ["SQL Server", "Redis", "Docker", "Vercel"] },
+      ],
+    },
   },
 ];
 
@@ -320,7 +414,7 @@ export const SECONDARY_REPOS: SecondaryRepo[] = [
     code: "REPO-03",
     language: "TypeScript",
     url: "https://github.com/duc19092005/Celesnity_Internship",
-    badge: { vi: "Clean Architecture", en: "Clean Architecture" },
+    badge: { vi: "Clean Architecture", en: "Clean Architecture", ru: "Clean Architecture" },
     vi: {
       title: "Factory Data & Production Line Platform",
       desc: "Nền tảng chuẩn hóa và truy xuất dữ liệu dây chuyền sản xuất công nghiệp với NestJS 11 (Clean Architecture), Next.js 16 (React 19) và PostgreSQL.",
@@ -329,6 +423,10 @@ export const SECONDARY_REPOS: SecondaryRepo[] = [
       title: "Factory Data & Production Line Platform",
       desc: "Industrial production-line data normalization and traceability platform built with NestJS 11 (Clean Architecture), Next.js 16 (React 19), and PostgreSQL.",
     },
+    ru: {
+      title: "Factory Data & Production Line Platform",
+      desc: "Платформа нормализации и прослеживаемости данных производственных линий на NestJS 11 (Clean Architecture), Next.js 16 (React 19) и PostgreSQL.",
+    },
     tech: ["NestJS 11", "Next.js 16", "React 19", "PostgreSQL", "Docker"],
   },
   {
@@ -336,7 +434,7 @@ export const SECONDARY_REPOS: SecondaryRepo[] = [
     code: "REPO-04",
     language: "TypeScript",
     url: "https://github.com/duc19092005/Chat-application-design-pattern",
-    badge: { vi: "Design Patterns", en: "Design Patterns" },
+    badge: { vi: "Design Patterns", en: "Design Patterns", ru: "Паттерны проектирования" },
     vi: {
       title: "Real-Time Chat & Software Design Patterns",
       desc: "Ứng dụng chat thời gian thực xây dựng trên NestJS, áp dụng các Design Pattern chuẩn mực để tách lớp và mở rộng module.",
@@ -345,6 +443,10 @@ export const SECONDARY_REPOS: SecondaryRepo[] = [
       title: "Real-Time Chat & Software Design Patterns",
       desc: "Real-time messaging backend in NestJS applying classic software design patterns for clean decoupling and extensibility.",
     },
+    ru: {
+      title: "Real-Time Chat & Software Design Patterns",
+      desc: "Бэкенд чата реального времени на NestJS с применением классических паттернов проектирования для модульности и масштабирования.",
+    },
     tech: ["NestJS", "TypeScript", "WebSocket", "Design Patterns"],
   },
   {
@@ -352,7 +454,7 @@ export const SECONDARY_REPOS: SecondaryRepo[] = [
     code: "REPO-05",
     language: "Solidity",
     url: "https://github.com/thuphamfintechtai/drug-traceability-contracts",
-    badge: { vi: "Giải Ba Hackathon 2025", en: "3rd Place Hackathon" },
+    badge: { vi: "Giải Ba Hackathon 2025", en: "3rd Place Hackathon", ru: "3-е место Хакатон 2025" },
     vi: {
       title: "Truy Xuất Nguồn Gốc Dược Phẩm (ERC-1155)",
       desc: "Smart Contract Solidity (ERC-1155) đạt Giải Ba Pione Hackathon 2025, theo dõi lô thuốc minh bạch trên chuỗi cung ứng.",
@@ -361,6 +463,10 @@ export const SECONDARY_REPOS: SecondaryRepo[] = [
       title: "Drug Supply-Chain Traceability (ERC-1155)",
       desc: "3rd-place Pione Hackathon 2025 Solidity smart contracts (ERC-1155) for verifiable pharmaceutical batch tracking.",
     },
+    ru: {
+      title: "Отслеживание фармацевтики (ERC-1155)",
+      desc: "Смарт-контракты Solidity (ERC-1155), занявшие 3-е место на Pione Hackathon 2025 для прозрачного контроля партий лекарств.",
+    },
     tech: ["Solidity 0.8", "Hardhat", "ERC-1155", "OpenZeppelin", "Ethers.js"],
   },
   {
@@ -368,7 +474,7 @@ export const SECONDARY_REPOS: SecondaryRepo[] = [
     code: "REPO-06",
     language: "TypeScript",
     url: "https://github.com/duc19092005/LearnNextJS",
-    badge: { vi: "Frontend Lab", en: "Frontend Lab" },
+    badge: { vi: "Frontend Lab", en: "Frontend Lab", ru: "Frontend-лаборатория" },
     vi: {
       title: "Next.js App Router & SSR Lab",
       desc: "Dự án thực hành Next.js App Router, Server Components, routing và tối ưu hiệu năng giao diện hiện đại.",
@@ -376,6 +482,10 @@ export const SECONDARY_REPOS: SecondaryRepo[] = [
     en: {
       title: "Next.js App Router & SSR Lab",
       desc: "Hands-on exploration of Next.js App Router, Server Components, modern routing, and frontend performance.",
+    },
+    ru: {
+      title: "Next.js App Router & SSR Lab",
+      desc: "Практический проект по Next.js App Router, Server Components, маршрутизации и оптимизации производительности.",
     },
     tech: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
   },

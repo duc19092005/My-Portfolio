@@ -2,7 +2,6 @@ import { useState, useEffect, useRef } from "react";
 import {
   Sun,
   Moon,
-  Globe,
   ChevronDown,
   Menu,
   X,
@@ -12,6 +11,46 @@ import {
 import { motion, AnimatePresence } from "motion/react";
 import { useTheme } from "../context/ThemeContext";
 import { useLanguage } from "../context/LanguageContext";
+
+type LangCode = "vi" | "en" | "ru";
+
+const LANG_META: Record<LangCode, { short: string; label: string }> = {
+  vi: { short: "VI", label: "Tiếng Việt" },
+  en: { short: "EN", label: "English" },
+  ru: { short: "RU", label: "Русский" },
+};
+
+function FlagIcon({ lang }: { lang: LangCode }) {
+  if (lang === "vi") {
+    return (
+      <svg width="18" height="13" viewBox="0 0 18 13" className="rounded-[2px] shrink-0 border border-black/15 dark:border-white/15" aria-hidden="true">
+        <rect width="18" height="13" fill="#DA251D" />
+        <polygon
+          points="9,2.4 9.95,5.3 13,5.3 10.52,7.1 11.47,10 9,8.2 6.53,10 7.48,7.1 5,5.3 8.05,5.3"
+          fill="#FFCD00"
+        />
+      </svg>
+    );
+  }
+  if (lang === "en") {
+    return (
+      <svg width="18" height="13" viewBox="0 0 18 13" className="rounded-[2px] shrink-0 border border-black/15 dark:border-white/15" aria-hidden="true">
+        <rect width="18" height="13" fill="#012169" />
+        <path d="M0,0 L18,13 M18,0 L0,13" stroke="#FFFFFF" strokeWidth="2.4" />
+        <path d="M0,0 L18,13 M18,0 L0,13" stroke="#C8102E" strokeWidth="1.2" />
+        <path d="M9,0 V13 M0,6.5 H18" stroke="#FFFFFF" strokeWidth="3.6" />
+        <path d="M9,0 V13 M0,6.5 H18" stroke="#C8102E" strokeWidth="2" />
+      </svg>
+    );
+  }
+  return (
+    <svg width="18" height="13" viewBox="0 0 18 13" className="rounded-[2px] shrink-0 border border-black/15 dark:border-white/15" aria-hidden="true">
+      <rect width="18" height="4.33" y="0" fill="#FFFFFF" />
+      <rect width="18" height="4.34" y="4.33" fill="#0039A6" />
+      <rect width="18" height="4.33" y="8.67" fill="#D52B1E" />
+    </svg>
+  );
+}
 
 export default function Navbar() {
   const { theme, toggleTheme } = useTheme();
@@ -26,13 +65,13 @@ export default function Navbar() {
     { key: "about", href: "#about" },
     { key: "skills", href: "#skills" },
     { key: "projects", href: "#projects" },
-    { key: "awards", href: "#awards" },
+    { key: "awards", href: "#achievements" },
     { key: "contact", href: "#contact" },
   ];
 
   useEffect(() => {
     const handleScroll = () => {
-      const sections = ["hero", "about", "skills", "projects", "awards", "contact"];
+      const sections = ["hero", "about", "skills", "projects", "achievements", "contact"];
       const scrollPosition = window.scrollY + 200;
 
       for (const sectionId of sections) {
@@ -144,8 +183,8 @@ export default function Navbar() {
               onClick={() => setIsDropdownOpen(!isDropdownOpen)}
               className="flex items-center gap-2 font-mono text-xs text-fg-muted hover:text-accent transition-colors uppercase border border-border bg-bg-elevated/50 px-3 py-2 rounded-md cursor-pointer select-none active:scale-95"
             >
-              <Globe size={14} className="text-accent" />
-              <span>{language}</span>
+              <FlagIcon lang={language} />
+              <span>{LANG_META[language].short}</span>
               <ChevronDown
                 size={12}
                 className={`text-fg-subtle transition-transform duration-200 ${
@@ -161,24 +200,27 @@ export default function Navbar() {
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: 6, scale: 0.95 }}
                   transition={{ duration: 0.15, ease: "easeOut" }}
-                  className="absolute right-0 mt-1.5 w-28 bg-bg-elevated/95 backdrop-blur-md border border-border rounded-md py-1 z-50 shadow-2xl origin-top-right"
+                  className="absolute right-0 mt-1.5 w-40 bg-bg-elevated/95 backdrop-blur-md border border-border rounded-md py-1 z-50 shadow-2xl origin-top-right"
                 >
-                  {(["en", "vi", "ru"] as const).map((lang) => (
+                  {(["vi", "en", "ru"] as const).map((lang) => (
                     <button
                       key={lang}
                       onClick={() => {
                         setLanguage(lang);
                         setIsDropdownOpen(false);
                       }}
-                      className={`w-full text-left font-mono text-xs px-3.5 py-2 hover:bg-bg-muted transition-colors uppercase flex items-center justify-between ${
+                      className={`w-full text-left font-mono text-xs px-3 py-2 hover:bg-bg-muted transition-colors flex items-center justify-between gap-2 cursor-pointer ${
                         language === lang
                           ? "text-accent font-semibold"
                           : "text-fg-muted hover:text-fg"
                       }`}
                     >
-                      <span>{lang}</span>
+                      <span className="flex items-center gap-2.5">
+                        <FlagIcon lang={lang} />
+                        <span>{LANG_META[lang].label}</span>
+                      </span>
                       {language === lang && (
-                        <div className="w-1 h-1 rounded-full bg-accent" />
+                        <div className="w-1.5 h-1.5 rounded-full bg-accent shrink-0" />
                       )}
                     </button>
                   ))}
@@ -273,8 +315,9 @@ export default function Navbar() {
                   className="flex items-center justify-between w-full font-mono text-[10px] text-fg-subtle uppercase tracking-widest cursor-pointer select-none"
                 >
                   <span>locale</span>
-                  <div className="flex items-center gap-1 text-accent">
-                    <span>{language}</span>
+                  <div className="flex items-center gap-2 text-accent">
+                    <FlagIcon lang={language} />
+                    <span>{LANG_META[language].short}</span>
                     <ChevronDown
                       size={10}
                       className={`transition-transform duration-200 ${
@@ -292,7 +335,7 @@ export default function Navbar() {
                       transition={{ duration: 0.2 }}
                       className="overflow-hidden flex flex-col gap-2 pl-2 mt-1"
                     >
-                      {(["en", "vi", "ru"] as const).map((lang) => (
+                      {(["vi", "en", "ru"] as const).map((lang) => (
                         <button
                           key={lang}
                           onClick={() => {
@@ -300,17 +343,14 @@ export default function Navbar() {
                             setIsMobileDropdownOpen(false);
                             setIsOpen(false);
                           }}
-                          className={`text-left font-mono text-xs py-1.5 transition-all uppercase ${
+                          className={`flex items-center gap-2.5 text-left font-mono text-xs py-1.5 transition-all cursor-pointer ${
                             language === lang
                               ? "text-accent font-bold"
                               : "text-fg-subtle hover:text-fg"
                           }`}
                         >
-                          {lang === "en"
-                            ? "english (en)"
-                            : lang === "vi"
-                              ? "tiếng việt (vi)"
-                              : "русский (ru)"}
+                          <FlagIcon lang={lang} />
+                          <span>{LANG_META[lang].label}</span>
                         </button>
                       ))}
                     </motion.div>

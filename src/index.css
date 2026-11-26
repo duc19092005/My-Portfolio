@@ -170,3 +170,8 @@ html.custom-cursor-active,
 html.custom-cursor-active * {
   cursor: none !important;
 }
+
+/* Crisp solid interactive card border accent */
+.spotlight-card {
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}

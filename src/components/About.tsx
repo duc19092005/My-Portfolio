@@ -1,23 +1,41 @@
 import { IconBrain, IconCompass, IconHistory } from "@tabler/icons-react";
+import { motion } from "motion/react";
 import { useLanguage } from "../context/LanguageContext";
 import ScrollReveal from "./ScrollReveal";
+import SectionHeader from "./SectionHeader";
+
+const CREDITS_COMPLETED = 138;
+const CREDITS_TOTAL = 141;
+const CREDITS_PERCENT = Number(((CREDITS_COMPLETED / CREDITS_TOTAL) * 100).toFixed(1));
+
+const ABOUT_I18N = {
+  vi: {
+    progressLabel: "Tiến độ tín chỉ (HUFLIT)",
+    processing: "Đang hoàn thiện",
+    creditsValue: "138 / 141 tín chỉ",
+  },
+  en: {
+    progressLabel: "Degree Credits Progress (HUFLIT)",
+    processing: "Processing",
+    creditsValue: "138 / 141 credits",
+  },
+  ru: {
+    progressLabel: "Прогресс по кредитам (HUFLIT)",
+    processing: "В процессе",
+    creditsValue: "138 / 141 кредитов",
+  },
+} as const;
 
 export default function About() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
 
   return (
     <section
       id="about"
-      className="py-24 max-w-7xl mx-auto px-6 md:px-12 snap-start scroll-mt-[88px] bg-transparent transition-colors duration-300"
+      className="py-24 bg-bg-elevated/85 border-y border-border snap-start scroll-mt-[88px] transition-colors duration-300"
     >
-      <ScrollReveal className="mb-10 text-left">
-        <span className="font-mono text-xs text-accent tracking-widest block mb-2 uppercase font-bold">
-          {t.about.eyebrow}
-        </span>
-        <h2 className="font-sans text-3xl sm:text-4xl font-extrabold text-fg uppercase tracking-wide">
-          {t.about.title}
-        </h2>
-      </ScrollReveal>
+      <div className="max-w-7xl mx-auto px-6 md:px-12">
+      <SectionHeader index="02" eyebrow={t.about.eyebrow} title={t.about.title} />
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
         {/* Left Side: Bio Narrative + Engineering Mindset (Span 7) */}
@@ -42,16 +60,51 @@ export default function About() {
                 </div>
               </div>
 
-              <div className="pt-6 mt-6 border-t border-border/80 flex flex-wrap gap-2">
-                <span className="font-mono text-[10px] text-fg bg-bg px-2.5 py-1 rounded-sm border border-border">
-                  HUFLIT University (2023 - 2027)
-                </span>
-                <span className="font-mono text-[10px] text-fg bg-bg px-2.5 py-1 rounded-sm border border-border">
-                  Backend Architecture & APIs
-                </span>
-                <span className="font-mono text-[10px] text-fg bg-bg px-2.5 py-1 rounded-sm border border-border">
-                  Blockchain Verifiable Systems
-                </span>
+              {/* Credits Progress Bar & Processing Indicator */}
+              <div className="pt-6 mt-6 border-t border-border/80 space-y-4">
+                <div className="rounded-xl border border-border bg-bg p-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                    <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-fg">
+                      {ABOUT_I18N[language].progressLabel}
+                    </span>
+                    <div className="flex items-center gap-2">
+                      <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold px-2 py-0.5 rounded bg-accent-soft text-accent border border-accent/30">
+                        <span className="h-1.5 w-1.5 rounded-full bg-accent animate-ping" />
+                        <span>{ABOUT_I18N[language].processing}</span>
+                      </span>
+                      <span className="font-mono text-xs font-extrabold text-fg tabular-nums">
+                        {CREDITS_PERCENT}%
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="h-2.5 w-full rounded-full bg-bg-muted border border-border overflow-hidden mb-2">
+                    <motion.div
+                      className="h-full rounded-full bg-accent"
+                      initial={{ width: 0 }}
+                      whileInView={{ width: `${CREDITS_PERCENT}%` }}
+                      viewport={{ once: true, amount: 0.3 }}
+                      transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
+                    />
+                  </div>
+
+                  <div className="flex items-center justify-between font-mono text-[11px] text-fg-subtle">
+                    <span>{ABOUT_I18N[language].creditsValue}</span>
+                    <span>HUFLIT (2023 - 2027)</span>
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap gap-2">
+                  <span className="font-mono text-[10px] text-fg bg-bg px-2.5 py-1 rounded-sm border border-border">
+                    HUFLIT University (2023 - 2027)
+                  </span>
+                  <span className="font-mono text-[10px] text-fg bg-bg px-2.5 py-1 rounded-sm border border-border">
+                    Backend Architecture & APIs
+                  </span>
+                  <span className="font-mono text-[10px] text-fg bg-bg px-2.5 py-1 rounded-sm border border-border">
+                    Blockchain Verifiable Systems
+                  </span>
+                </div>
               </div>
             </div>
           </ScrollReveal>
@@ -115,6 +168,7 @@ export default function About() {
             </div>
           </div>
         </ScrollReveal>
+      </div>
       </div>
     </section>
   );

@@ -13,6 +13,7 @@
 } from "lucide-react";
 import { useLanguage } from "../context/LanguageContext";
 import ScrollReveal from "./ScrollReveal";
+import SectionHeader from "./SectionHeader";
 
 export default function Skills() {
   const { t } = useLanguage();
@@ -20,17 +21,10 @@ export default function Skills() {
   return (
     <section
       id="skills"
-      className="py-24 bg-bg-elevated/30 backdrop-blur-[2px] border-y border-border/70 snap-start scroll-mt-[88px] transition-colors duration-300"
+      className="py-24 bg-transparent snap-start scroll-mt-[88px] transition-colors duration-300"
     >
       <div className="max-w-7xl mx-auto px-6 md:px-12">
-        <ScrollReveal className="mb-10 text-left">
-          <span className="font-mono text-xs text-accent tracking-widest block mb-2 uppercase font-bold">
-            {t.skills.eyebrow}
-          </span>
-          <h2 className="font-sans text-3xl sm:text-4xl font-extrabold text-fg uppercase tracking-wide">
-            {t.skills.title}
-          </h2>
-        </ScrollReveal>
+        <SectionHeader index="03" eyebrow={t.skills.eyebrow} title={t.skills.title} />
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-6 items-stretch">
           {/* Card 1: Core Backend & Languages (Span 7) */}
