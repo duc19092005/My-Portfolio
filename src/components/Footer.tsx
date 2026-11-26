@@ -12,7 +12,7 @@ export default function Footer() {
   };
 
   return (
-    <footer className="bg-bg border-t border-border py-12 transition-colors duration-300">
+    <footer className="relative z-10 bg-bg/70 backdrop-blur-md border-t border-border py-12 transition-colors duration-300">
       <div className="flex flex-col md:flex-row justify-between items-center w-full px-6 md:px-12 gap-6 max-w-7xl mx-auto font-mono text-xs text-fg-subtle">
         <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-center sm:text-left">
           <a

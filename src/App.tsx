@@ -1,5 +1,8 @@
 import { LanguageProvider } from "./context/LanguageContext";
 import { ThemeProvider } from "./context/ThemeContext";
+import AnimatedBackground from "./components/AnimatedBackground";
+import CustomCursor from "./components/CustomCursor";
+import Preloader from "./components/Preloader";
 import SideNav from "./components/SideNav";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
@@ -15,6 +18,9 @@ export default function App() {
     <ThemeProvider>
       <LanguageProvider>
         <div className="relative min-h-[100dvh] bg-bg text-fg-muted selection:bg-bg-muted selection:text-fg font-sans antialiased overflow-x-hidden transition-colors duration-300">
+          <Preloader />
+          <CustomCursor />
+          <AnimatedBackground />
           <SideNav />
           <Navbar />
 

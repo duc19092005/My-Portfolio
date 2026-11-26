@@ -20,7 +20,7 @@ export default function Skills() {
   return (
     <section
       id="skills"
-      className="py-24 bg-bg-elevated border-y border-border snap-start scroll-mt-[88px] transition-colors duration-300"
+      className="py-24 bg-bg-elevated/30 backdrop-blur-[2px] border-y border-border/70 snap-start scroll-mt-[88px] transition-colors duration-300"
     >
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         <ScrollReveal className="mb-10 text-left">

@@ -8,7 +8,7 @@ export default function About() {
   return (
     <section
       id="about"
-      className="py-24 max-w-7xl mx-auto px-6 md:px-12 snap-start scroll-mt-[88px] bg-bg transition-colors duration-300"
+      className="py-24 max-w-7xl mx-auto px-6 md:px-12 snap-start scroll-mt-[88px] bg-transparent transition-colors duration-300"
     >
       <ScrollReveal className="mb-10 text-left">
         <span className="font-mono text-xs text-accent tracking-widest block mb-2 uppercase font-bold">

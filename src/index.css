@@ -119,3 +119,54 @@ body {
     justify-content: center;
   }
 }
+
+/* Seamless looping architectural grid background */
+@keyframes grid-drift {
+  0% {
+    background-position: 0px 0px;
+  }
+  100% {
+    background-position: 56px 56px;
+  }
+}
+
+.bg-grid-loop {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--fg) 6%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--fg) 6%, transparent) 1px, transparent 1px);
+  background-size: 56px 56px;
+  animation: grid-drift 14s linear infinite;
+}
+
+/* Infinite tech stack marquee */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 28s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bg-grid-loop,
+  .animate-marquee {
+    animation: none;
+  }
+}
+
+/* Hide default browser cursor when custom cursor is active on fine-pointer devices */
+html.custom-cursor-active,
+html.custom-cursor-active * {
+  cursor: none !important;
+}
