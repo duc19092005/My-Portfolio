@@ -44,12 +44,17 @@ export const translations = {
       "timelineTitle": "Education & Learning Journey",
       "timelineItems": [
         {
-          "date": "05/2026 - 08/2026",
+          "date": "10/2026 - Present",
+          "title": "Intern Developer - Bitelle Co., Ltd",
+          "desc": "Engineered end-to-end Next.js (SSR/CSR) and TypeScript UI for core fintech modules (Fund Lookup & Insurance Portfolio), reusable custom hooks, mock JSON APIs, and multi-theme providers."
+        },
+        {
+          "date": "04/2026 - 08/2026",
           "title": "Blockchain-Verifiable AI Diagnostic Storage (Graduation Thesis)",
           "desc": "Built a backend system in NestJS to log and verify AI diagnostic suggestions and doctor approvals, using Merkle Trees to batch logs and IPFS with encryption for patient privacy."
         },
         {
-          "date": "01/2026 - 04/2026",
+          "date": "02/2026 - 07/2026",
           "title": "Galaxiad Cinema - Ticket Booking Project",
           "desc": "A full-stack cinema booking project using ASP.NET Core 8, React, SQL Server, Redis, WebSocket for real-time seat locking, and an experimental AI chatbot for movie suggestions."
         },
@@ -61,7 +66,7 @@ export const translations = {
         {
           "date": "2023 - 2027",
           "title": "Software Engineering Major",
-          "desc": "HUFLIT University (138/141 credits completed): Learning fundamental computer science topics including Data Structures, Algorithms, OOP, Database Systems, and Software Design."
+          "desc": "HUFLIT University (141/141 credits completed): Learning fundamental computer science topics including Data Structures, Algorithms, OOP, Database Systems, and Software Design."
         }
       ]
     },
@@ -227,12 +232,17 @@ export const translations = {
       "timelineTitle": "Hành trình học tập",
       "timelineItems": [
         {
-          "date": "05/2026 - 08/2026",
+          "date": "10/2026 - Hiện tại",
+          "title": "Intern Developer - Bitelle Co., Ltd",
+          "desc": "Phát triển giao diện end-to-end cho 2 phân hệ tài chính (Fund Lookup & Insurance Portfolio) bằng Next.js (SSR/CSR), TypeScript, styled-components, custom hooks và hệ thống multi-theme."
+        },
+        {
+          "date": "04/2026 - 08/2026",
           "title": "Đồ án tốt nghiệp: Hệ Thống Lưu Trữ Kết Quả Chẩn Đoán AI Có Khả Năng Kiểm Chứng Bằng Blockchain",
           "desc": "Xây dựng backend bằng NestJS và thử nghiệm dùng smart contract Solidity, cây Merkle để gom log chẩn đoán và mã hóa IPFS bảo vệ dữ liệu bệnh nhân."
         },
         {
-          "date": "01/2026 - 04/2026",
+          "date": "02/2026 - 07/2026",
           "title": "Galaxiad Cinema: Đồ án website đặt vé xem phim",
           "desc": "Xây dựng ứng dụng đặt vé full-stack: backend ASP.NET Core 8, CSDL SQL Server, cache Redis, giữ ghế realtime qua WebSocket và thử nghiệm tích hợp chatbot AI."
         },
@@ -244,7 +254,7 @@ export const translations = {
         {
           "date": "2023 - 2027",
           "title": "Đại học HUFLIT (2023 - 2027)",
-          "desc": "Đã hoàn thành 138/141 tín chỉ. Học các kiến thức nền tảng về cấu trúc dữ liệu, giải thuật, lập trình hướng đối tượng và cơ sở dữ liệu."
+          "desc": "Đã hoàn thành 141/141 tín chỉ. Học các kiến thức nền tảng về cấu trúc dữ liệu, giải thuật, lập trình hướng đối tượng và cơ sở dữ liệu."
         }
       ]
     },
@@ -410,12 +420,17 @@ export const translations = {
       "timelineTitle": "Учеба и проекты",
       "timelineItems": [
         {
-          "date": "05/2026 - 08/2026",
+          "date": "10/2026 - Настоящее время",
+          "title": "Intern Developer - Bitelle Co., Ltd",
+          "desc": "Разработка интерфейсов Next.js (SSR/CSR) и TypeScript для финтех-модулей (Fund Lookup и Insurance Portfolio), переиспользуемых хуков, mock JSON API и multi-theme."
+        },
+        {
+          "date": "04/2026 - 08/2026",
           "title": "Хранение результатов ИИ-диагностики с верификацией на блокчейне (Диплом)",
           "desc": "Разработка backend на NestJS для фиксации результатов диагностики и решений врачей с использованием деревьев Меркла для объединения записей и шифрования IPFS."
         },
         {
-          "date": "01/2026 - 04/2026",
+          "date": "02/2026 - 07/2026",
           "title": "Galaxiad Cinema - Проект бронирования билетов",
           "desc": "Учебный проект онлайн-кинотеатра: ASP.NET Core 8, React, SQL Server, Redis, онлайн-фиксация мест через WebSocket и чат-бот для рекомендаций фильмов."
         },
@@ -427,7 +442,7 @@ export const translations = {
         {
           "date": "2023 - 2027",
           "title": "Программная инженерия",
-          "desc": "Университет HUFLIT (завершено 138/141 кредитов): Изучение алгоритмов, структур данных, ООП, проектирования баз данных и архитектуры ПО."
+          "desc": "Университет HUFLIT (завершено 141/141 кредитов): Изучение алгоритмов, структур данных, ООП, проектирования баз данных и архитектуры ПО."
         }
       ]
     },

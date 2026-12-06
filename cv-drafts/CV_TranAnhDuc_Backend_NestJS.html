@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Tran Anh Duc - Intern / Fresher Backend Developer (TypeScript / NestJS / Node.js)</title>
+  <style>
+    @page { size: A4; margin: 0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      width: 210mm;
+      height: 297mm;
+      padding: 9.5mm 13.5mm;
+      font-family: "Times New Roman", Times, serif;
+      color: #111827;
+      background: #ffffff;
+      font-size: 9.5pt;
+      line-height: 1.29;
+    }
+    a { color: #111827; text-decoration: none; border-bottom: 0.6pt solid #6b7280; }
+    .header { text-align: center; margin-bottom: 5pt; }
+    .name { font-size: 19pt; font-weight: 700; letter-spacing: 0.7pt; margin-bottom: 1.5pt; }
+    .headline { font-size: 9.2pt; font-weight: 700; letter-spacing: 0.8pt; color: #1f2937; margin-bottom: 2.5pt; text-transform: uppercase; }
+    .contact { font-size: 9pt; color: #374151; }
+    .contact span.sep { margin: 0 5pt; color: #9ca3af; }
+    h2 {
+      font-size: 10pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5pt;
+      border-bottom: 1pt solid #111827;
+      padding-bottom: 1.5pt;
+      margin-top: 6pt;
+      margin-bottom: 3pt;
+    }
+    .row { display: flex; justify-content: space-between; align-items: baseline; gap: 8pt; }
+    .item { margin-bottom: 4pt; }
+    .item:last-child { margin-bottom: 0; }
+    .title { font-weight: 700; font-size: 9.5pt; }
+    .sub { font-style: italic; font-size: 9pt; color: #374151; }
+    .date { font-size: 8.8pt; color: #1f2937; white-space: nowrap; }
+    .links { font-size: 8.7pt; margin-top: 1pt; margin-bottom: 1.5pt; }
+    .links a { font-weight: 700; }
+    ul { padding-left: 14pt; margin-top: 1pt; }
+    li { margin-bottom: 1.4pt; }
+    .tech { font-size: 8.7pt; margin-top: 1.5pt; color: #1f2937; }
+    .tech strong { font-weight: 700; }
+    .skills-list p { display: flex; align-items: baseline; margin-bottom: 1.4pt; font-size: 9.1pt; }
+    .skills-list strong { width: 114pt; flex-shrink: 0; }
+    .summary { font-size: 9.1pt; color: #1f2937; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="name">TRAN ANH DUC</div>
+    <div class="headline">Intern / Fresher Backend Developer (TypeScript / NestJS / Node.js)</div>
+    <div class="contact">
+      (+84) 914 370 300<span class="sep">|</span>
+      <a href="mailto:duc19092005d@gmail.com">duc19092005d@gmail.com</a><span class="sep">|</span>
+      <a href="https://github.com/duc19092005">github.com/duc19092005</a><span class="sep">|</span>
+      <a href="https://my-portfolio-psi-gold-30.vercel.app">my-portfolio-psi-gold-30.vercel.app</a>
+    </div>
+  </div>
+
+  <h2>Summary</h2>
+  <p class="summary">
+    Final-year Software Engineering student at HUFLIT (141/141 credits completed (100%), available full-time) specializing in TypeScript &amp; Node.js (NestJS 10/11) and C# (.NET 8) backend systems. Hands-on experience building Clean Architecture RESTful APIs, PostgreSQL/Prisma schemas, Redis caching, Bloom Filter deduplication, WebSockets, Dockerized services, and automated Jest test suites.
+  </p>
+
+  <h2>Technical Skills</h2>
+  <div class="skills-list">
+    <p><strong>Languages:</strong> TypeScript, JavaScript (ES6+), C#, SQL, Solidity</p>
+    <p><strong>Backend &amp; APIs:</strong> Node.js, NestJS (10/11), ASP.NET Core 8, RESTful API, WebSocket, gRPC, JWT, RBAC, Clean Architecture</p>
+    <p><strong>Databases &amp; Caching:</strong> PostgreSQL, Prisma ORM, Microsoft SQL Server, Redis, Qdrant Vector DB, Bloom Filter</p>
+    <p><strong>DevOps &amp; Testing:</strong> Docker, Docker Compose, GitHub Actions CI/CD, Jest (Unit Testing), Hardhat, AES-256, Git</p>
+    <p><strong>Frontend:</strong> Next.js (App Router), React, Vite, styled-components, Tailwind CSS</p>
+  </div>
+
+  <h2>Projects</h2>
+  <div class="item">
+    <div class="row">
+      <div class="title">Blockchain Clinical Records &amp; AI Audit System (Graduation Thesis) | Backend Developer</div>
+      <div class="date">04/2026 - 08/2026</div>
+    </div>
+    <div class="links">
+      <a href="https://github.com/duc19092005/KLTN">GitHub: duc19092005/KLTN</a>
+    </div>
+    <ul>
+      <li>Prevented silent clinical and AI-diagnosis record tampering by building Clean Architecture NestJS 10 REST APIs with PostgreSQL audit triggers, <em>EntityIntegrityGuard</em>, biometric face step-up guards, and ACID Prisma transactions, verified by <strong>308/308 passing Jest unit tests (100%)</strong>.</li>
+      <li>Solved high on-chain gas costs and patient-privacy exposure (zero PII on-chain) by batching 1,000 logs into 1 Merkle Tree checkpoint on Solidity 0.8 (<em>AuditAnchor.sol</em>), cutting gas by <strong>99.87%</strong> (300k vs. 236.6M raw gas).</li>
+      <li>Solved slow audit verification and database corruption recovery by benchmarking Merkle Proof tamper detection (edit, deletion, reorder) in <strong>~5ms with 1 RPC call (57x-92x faster than raw scan)</strong> and automating encrypted IPFS self-healing recovery.</li>
+    </ul>
+    <div class="tech"><strong>Tech Stack:</strong> TypeScript, Node.js, NestJS 10, PostgreSQL, Prisma, Jest, Docker, Solidity, ethers.js, IPFS</div>
+  </div>
+
+  <div class="item">
+    <div class="row">
+      <div class="title">Factory Data &amp; Production Line Platform | Backend &amp; Fullstack Developer</div>
+      <div class="date">2026</div>
+    </div>
+    <div class="links">
+      <a href="https://github.com/duc19092005/Celesnity_Internship">GitHub: duc19092005/Celesnity_Internship</a>
+    </div>
+    <ul>
+      <li>Solved duplicate and fragmented factory-floor ingestion by building a Clean Architecture NestJS 11 pipeline (Node.js 22+) using a <strong>Bloom Filter</strong> and <strong>Fingerprint Cache</strong> for fast deduplication, <strong>AES-256 encryption</strong>, and scheduled auto-sync into PostgreSQL.</li>
+      <li>Simplified local/staging onboarding and monitoring by pairing a Next.js 16 (React 19) operational dashboard with E2E workflow tests and Docker Compose.</li>
+    </ul>
+    <div class="tech"><strong>Tech Stack:</strong> TypeScript, Node.js 22+, NestJS 11, PostgreSQL, Bloom Filter, AES-256, Next.js 16, Docker Compose</div>
+  </div>
+
+  <div class="item">
+    <div class="row">
+      <div class="title">Galaxiad Cinema Core Platform | Fullstack &amp; Backend Developer</div>
+      <div class="date">02/2026 - 07/2026</div>
+    </div>
+    <div class="links">
+      <a href="https://github.com/duc19092005/galaxiad-cinema-core">GitHub: duc19092005/galaxiad-cinema-core</a> &nbsp;|&nbsp;
+      <a href="https://galaxiad-cinema-core-gamma.vercel.app/">Live Demo</a>
+    </div>
+    <ul>
+      <li>Solved concurrent seat double-booking via distributed Redis TTL locks, SQL unique indexes, and SignalR/WebSocket (<em>CinemaHub</em>), plus 2-8 user group booking, VNPay HMAC verification, Hangfire auto-cancellation, and a gRPC (<em>ai_service.proto</em>) bridge to Python/LangChain/Qdrant.</li>
+    </ul>
+    <div class="tech"><strong>Tech Stack:</strong> ASP.NET Core 8, SQL Server, Redis, SignalR, gRPC, Hangfire, React, TypeScript, Docker, GitHub Actions</div>
+  </div>
+
+  <h2>Experience</h2>
+  <div class="item">
+    <div class="row">
+      <div class="title">Intern Developer - Bitelle Co., Ltd | District 8, Ho Chi Minh City</div>
+      <div class="date">10/2026 - Present</div>
+    </div>
+    <ul>
+      <li>Engineered end-to-end UI for Fund Lookup &amp; Insurance Portfolio modules using Next.js (SSR/CSR), TypeScript, and styled-components with reusable hooks, mock JSON APIs, and multi-theme providers.</li>
+      <li>Delivered zero-error builds and cross-device responsive UX (mobile to 2K/4K) via Git-based code reviews.</li>
+    </ul>
+    <div class="tech"><strong>Tech Stack:</strong> TypeScript, Next.js, React, styled-components, Git</div>
+  </div>
+
+  <h2>Education, Honors &amp; Language</h2>
+  <div class="item">
+    <div class="row">
+      <div class="title">HUFLIT University - B.Eng. in Software Engineering (141/141 credits completed, 100%)</div>
+      <div class="date">2023 - 2027</div>
+    </div>
+    <p style="font-size: 8.8pt; margin-top: 1.5pt;">
+      <strong>Honors:</strong> 3rd Place - Pione Hackathon 2025 | Dev Chicken HUFLIT (Solidity ERC-1155 Drug Traceability - <a href="https://github.com/thuphamfintechtai/drug-traceability-contracts">GitHub</a> | <a href="https://bit.ly/3Unqxwa">Demo</a>).
+    </p>
+    <p style="font-size: 8.8pt; margin-top: 1.5pt;">
+      <strong>Language:</strong> English - IELTS 5.5 (Working Proficiency) | Vietnamese (Native)
+    </p>
+  </div>
+</body>
+</html>

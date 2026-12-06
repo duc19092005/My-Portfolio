@@ -56,7 +56,7 @@ export const FLAGSHIP_PROFILES: FlagshipProfile[] = [
     repoName: "duc19092005/KLTN",
     code: "PROFILE-01 · BLOCKCHAIN + AI",
     stars: 2,
-    timeline: "05/2026 - 08/2026",
+    timeline: "04/2026 - 08/2026",
     githubUrl: "https://github.com/duc19092005/KLTN",
     accentColor: "cyan",
     technologies: [
@@ -85,15 +85,15 @@ export const FLAGSHIP_PROFILES: FlagshipProfile[] = [
       solution:
         "Đóng gói dữ liệu thành chuỗi băm mật mã học (Hash Chain), gom lô bằng Merkle Tree để neo Checkpoint lên Blockchain, lưu bản mã hóa trên IPFS và hỗ trợ tự phát hiện sai lệch + phục hồi dữ liệu (Self-Healing).",
       highlights: [
-        "Đạt 308/308 Unit Tests Passed (100%) trên hệ thống NestJS 10 + Prisma + PostgreSQL.",
-        "Kiểm chứng độc lập bằng Merkle Proof mà không cần truy cập trực tiếp CSDL bệnh viện.",
-        "Tích hợp Multi-AI Gateway ghi nhận đầy đủ gợi ý AI và quyết định ký duyệt của bác sĩ.",
-        "Mô phỏng hệ thống quản lý bệnh viện tinh gọn gồm Web (React + Vite) & Mobile (Expo).",
+        "Ngăn sửa xóa lén dữ liệu lâm sàng & AI bằng NestJS 10, PostgreSQL audit triggers, EntityIntegrityGuard, biometric face step-up guard và 308/308 Jest Unit Tests Passed (100%).",
+        "Giảm 99.87% chi phí gas on-chain (gom 1.000 log vào 1 Merkle checkpoint trên AuditAnchor.sol: ~300k so với ~236.6M raw gas) và giữ Zero PII on-chain.",
+        "Benchmark phát hiện can thiệp (sửa 1 trường, xóa log, tráo thứ tự) bằng Merkle Proof đạt ~5ms với 1 RPC call (nhanh hơn 57x-92x so với quét raw), tự phục hồi qua IPFS.",
+        "Mô phỏng quy trình bệnh viện tinh gọn gồm Web (React + Vite) & Mobile (Expo).",
       ],
       metrics: [
         { label: "Unit Tests", value: "308 / 308 (100%)" },
-        { label: "On-Chain PII", value: "Zero PII" },
-        { label: "Recovery", value: "IPFS Self-Healing" },
+        { label: "Gas Savings", value: "99.87% (Merkle)" },
+        { label: "Tamper Check", value: "~5ms (57x-92x)" },
       ],
       architectureFlow: [
         {
@@ -136,15 +136,15 @@ export const FLAGSHIP_PROFILES: FlagshipProfile[] = [
       solution:
         "Batches diagnostic hash chains into Merkle Trees anchored as on-chain Checkpoints, encrypts off-chain payloads on IPFS, and enables tamper detection with automated Self-Healing recovery.",
       highlights: [
-        "308/308 Unit Tests Passed (100%) across NestJS 10, Prisma, and PostgreSQL.",
-        "Independent third-party verification via Merkle Proof without exposing internal DB access.",
-        "Multi-AI Gateway logging both raw AI recommendations and final physician sign-off.",
+        "Prevented silent clinical & AI record tampering with NestJS 10, PostgreSQL audit triggers, EntityIntegrityGuard, face step-up guards, and 308/308 passing Jest unit tests (100%).",
+        "Cut on-chain audit gas by 99.87% (1,000 logs batched into 1 Merkle checkpoint on AuditAnchor.sol: 300k vs. 236.6M raw gas) with zero PII exposed on-chain.",
+        "Benchmarked Merkle Proof tamper detection (single-field edit, deletion, reorder) in ~5ms with 1 RPC call (57x-92x faster than raw scan) plus encrypted IPFS self-healing recovery.",
         "Full experimental hospital workflow spanning React + Vite web and Expo React Native mobile.",
       ],
       metrics: [
         { label: "Unit Tests", value: "308 / 308 (100%)" },
-        { label: "On-Chain PII", value: "Zero PII" },
-        { label: "Recovery", value: "IPFS Self-Healing" },
+        { label: "Gas Savings", value: "99.87% (Merkle)" },
+        { label: "Tamper Check", value: "~5ms (57x-92x)" },
       ],
       architectureFlow: [
         {
@@ -187,15 +187,15 @@ export const FLAGSHIP_PROFILES: FlagshipProfile[] = [
       solution:
         "Хеш-цепочки диагнозов объединяются в Merkle Tree с фиксацией Checkpoint в блокчейне, шифруются в IPFS и поддерживают автоматическое восстановление (Self-Healing).",
       highlights: [
-        "308/308 Unit-тестов пройдено (100%) на стеке NestJS 10, Prisma и PostgreSQL.",
-        "Независимая проверка через Merkle Proof без прямого доступа к базе клиники.",
-        "Multi-AI Gateway фиксирует исходные рекомендации ИИ и итоговую подпись врача.",
+        "Защита медицинских и ИИ-записей через NestJS 10, триггеры PostgreSQL, EntityIntegrityGuard, face step-up и 308/308 Jest-тестов (100%).",
+        "Снижение затрат газа на 99.87% (1000 логов в 1 Merkle checkpoint в AuditAnchor.sol: 300k против 236.6M raw gas) и Zero PII в сети.",
+        "Бенчмарк обнаружения подмены через Merkle Proof за ~5мс с 1 RPC-вызовом (в 57x-92x быстрее raw-скана) и авто-восстановление из IPFS.",
         "Полный цикл работы клиники: веб-портал (React + Vite) и мобильное приложение (Expo).",
       ],
       metrics: [
         { label: "Unit-тесты", value: "308 / 308 (100%)" },
-        { label: "PII в сети", value: "Zero PII" },
-        { label: "Восстановление", value: "IPFS Self-Healing" },
+        { label: "Экономия газа", value: "99.87% (Merkle)" },
+        { label: "Аудит подмены", value: "~5ms (57x-92x)" },
       ],
       architectureFlow: [
         {
@@ -232,7 +232,7 @@ export const FLAGSHIP_PROFILES: FlagshipProfile[] = [
     repoName: "duc19092005/galaxiad-cinema-core",
     code: "PROFILE-02 · .NET 8 + AI AGENT",
     stars: 2,
-    timeline: "01/2026 - 04/2026",
+    timeline: "02/2026 - 07/2026",
     githubUrl: "https://github.com/duc19092005/galaxiad-cinema-core",
     liveDemoUrl: "https://galaxiad-cinema-core-gamma.vercel.app/",
     accentColor: "emerald",
@@ -264,10 +264,10 @@ export const FLAGSHIP_PROFILES: FlagshipProfile[] = [
       solution:
         "Xây dựng lõi ASP.NET Core 8 giao tiếp gRPC với Python FastAPI (LangChain + DeepSeek + Qdrant), đồng bộ trạng thái ghế real-time qua WebSocket + Redis và thanh toán qua VNPay.",
       highlights: [
-        "Đặt vé online & tại quầy POS: khóa ghế tạm thời real-time qua WebSocket, thanh toán VNPay.",
-        "Chatbot AI 24/7 (LangChain Agent + DeepSeek LLM + Qdrant Vector DB) gợi ý phim & đặt vé tự động.",
-        "Phân quyền chặt chẽ 6 vai trò, chấm công nhân viên bằng nhận diện khuôn mặt & Audit Log.",
-        "Đã triển khai bản Live Demo trên Vercel cho giao diện React + TypeScript.",
+        "Chống đặt trùng ghế khi nhiều người chọn đồng thời bằng Redis TTL locks (RedisLockService/SeatLockService), SQL Server unique indexes và SignalR (CinemaHub).",
+        "Đặt vé nhóm 2-8 người có gia hạn giữ ghế live, xác thực chữ ký/số tiền callback VNPay HMAC và Hangfire job tự động hủy đơn quá hạn.",
+        "Tách dịch vụ AI Python FastAPI / LangChain (DeepSeek LLM) & Qdrant Vector DB qua gRPC (ai_service.proto), kèm SignalR integration tests và Docker Compose.",
+        "Đã triển khai bản Live Demo trên Vercel cho giao diện React + TypeScript (6 vai trò + POS).",
       ],
       metrics: [
         { label: "Role Portals", value: "6 Roles + POS" },
@@ -315,10 +315,10 @@ export const FLAGSHIP_PROFILES: FlagshipProfile[] = [
       solution:
         "Engineered an ASP.NET Core 8 backend communicating via gRPC with a Python FastAPI AI service (LangChain + DeepSeek + Qdrant), backed by SQL Server, Redis, and WebSockets.",
       highlights: [
-        "Online & POS ticketing with real-time WebSocket temporary seat locking and VNPay payment.",
-        "24/7 AI Concierge powered by LangChain Agent, DeepSeek LLM, and Qdrant vector search.",
-        "6 distinct role-based portals including facial-recognition shift check-in and Audit Logs.",
-        "Live frontend deployed on Vercel with responsive React + TypeScript UI.",
+        "Eliminated concurrent seat double-booking via distributed Redis TTL locks (RedisLockService/SeatLockService), SQL Server unique indexes, and SignalR broadcasts (CinemaHub).",
+        "Engineered 2-8 user group booking with live seat-lock renewal, VNPay HMAC callback signature/amount validation, and Hangfire auto-cancellation jobs.",
+        "Decoupled a Python FastAPI / LangChain (DeepSeek LLM) & Qdrant vector search AI service over gRPC (ai_service.proto) with SignalR integration tests and Docker Compose.",
+        "Live 6-role + POS React/TypeScript frontend deployed on Vercel.",
       ],
       metrics: [
         { label: "Role Portals", value: "6 Roles + POS" },
@@ -366,10 +366,10 @@ export const FLAGSHIP_PROFILES: FlagshipProfile[] = [
       solution:
         "Бэкенд на ASP.NET Core 8 общается по gRPC с Python FastAPI (LangChain + DeepSeek + Qdrant), синхронизируя места через WebSocket + Redis и принимая оплату VNPay.",
       highlights: [
-        "Онлайн-бронирование и POS-касса: блокировка мест по WebSocket и оплата VNPay.",
-        "Круглосуточный ИИ-чатбот (LangChain + DeepSeek LLM + Qdrant) для подбора фильмов и заказа билетов.",
-        "6 ролевых порталов, включая учет смен по распознаванию лиц и журнал аудита.",
-        "Живое демо интерфейса на React + TypeScript развернуто на Vercel.",
+        "Защита от двойного бронирования мест через распределенные Redis TTL-блокировки (RedisLockService), уникальные индексы SQL Server и SignalR (CinemaHub).",
+        "Групповая бронь на 2-8 человек с продлением удержания мест, проверкой подписи VNPay HMAC и фоновой отменой неоплаченных заказов через Hangfire.",
+        "Выделенный ИИ-сервис (FastAPI + LangChain + DeepSeek + Qdrant) по gRPC (ai_service.proto) с интеграционными тестами SignalR и Docker Compose.",
+        "Живое демо интерфейса (6 ролей + POS) на React + TypeScript развернуто на Vercel.",
       ],
       metrics: [
         { label: "Роли системы", value: "6 Roles + POS" },
@@ -417,17 +417,17 @@ export const SECONDARY_REPOS: SecondaryRepo[] = [
     badge: { vi: "Clean Architecture", en: "Clean Architecture", ru: "Clean Architecture" },
     vi: {
       title: "Factory Data & Production Line Platform",
-      desc: "Nền tảng chuẩn hóa và truy xuất dữ liệu dây chuyền sản xuất công nghiệp với NestJS 11 (Clean Architecture), Next.js 16 (React 19) và PostgreSQL.",
+      desc: "Pipeline NestJS 11 (Clean Architecture) khử trùng lặp dữ liệu nhà máy bằng Bloom Filter + Fingerprint Cache, mã hóa AES-256 và auto-sync vào PostgreSQL, kèm Next.js 16 & Docker Compose.",
     },
     en: {
       title: "Factory Data & Production Line Platform",
-      desc: "Industrial production-line data normalization and traceability platform built with NestJS 11 (Clean Architecture), Next.js 16 (React 19), and PostgreSQL.",
+      desc: "Clean Architecture NestJS 11 ingestion pipeline using a Bloom Filter and Fingerprint Cache for deduplication, AES-256 encryption, and PostgreSQL auto-sync, paired with Next.js 16 & Docker Compose.",
     },
     ru: {
       title: "Factory Data & Production Line Platform",
-      desc: "Платформа нормализации и прослеживаемости данных производственных линий на NestJS 11 (Clean Architecture), Next.js 16 (React 19) и PostgreSQL.",
+      desc: "Конвейер на NestJS 11 (Clean Architecture) с Bloom Filter, Fingerprint Cache и шифрованием AES-256 для синхронизации данных завода в PostgreSQL, с Next.js 16 и Docker Compose.",
     },
-    tech: ["NestJS 11", "Next.js 16", "React 19", "PostgreSQL", "Docker"],
+    tech: ["NestJS 11", "Bloom Filter", "AES-256", "PostgreSQL", "Next.js 16", "Docker"],
   },
   {
     name: "Chat-application-design-pattern",

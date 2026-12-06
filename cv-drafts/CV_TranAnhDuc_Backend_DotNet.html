@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Tran Anh Duc - Intern / Fresher Backend Developer (.NET / C#)</title>
+  <style>
+    @page { size: A4; margin: 0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      width: 210mm;
+      height: 297mm;
+      padding: 10mm 13.5mm;
+      font-family: "Times New Roman", Times, serif;
+      color: #111827;
+      background: #ffffff;
+      font-size: 9.7pt;
+      line-height: 1.31;
+    }
+    a { color: #111827; text-decoration: none; border-bottom: 0.6pt solid #6b7280; }
+    .header { text-align: center; margin-bottom: 5.5pt; }
+    .name { font-size: 19.5pt; font-weight: 700; letter-spacing: 0.7pt; margin-bottom: 2pt; }
+    .headline { font-size: 9.4pt; font-weight: 700; letter-spacing: 0.8pt; color: #1f2937; margin-bottom: 3pt; text-transform: uppercase; }
+    .contact { font-size: 9.1pt; color: #374151; }
+    .contact span.sep { margin: 0 5pt; color: #9ca3af; }
+    h2 {
+      font-size: 10.3pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5pt;
+      border-bottom: 1pt solid #111827;
+      padding-bottom: 1.5pt;
+      margin-top: 6.5pt;
+      margin-bottom: 3.5pt;
+    }
+    .row { display: flex; justify-content: space-between; align-items: baseline; gap: 8pt; }
+    .item { margin-bottom: 4.8pt; }
+    .item:last-child { margin-bottom: 0; }
+    .title { font-weight: 700; font-size: 9.7pt; }
+    .sub { font-style: italic; font-size: 9.1pt; color: #374151; }
+    .date { font-size: 8.9pt; color: #1f2937; white-space: nowrap; }
+    .links { font-size: 8.8pt; margin-top: 1pt; margin-bottom: 1.5pt; }
+    .links a { font-weight: 700; }
+    ul { padding-left: 14pt; margin-top: 1.5pt; }
+    li { margin-bottom: 1.5pt; }
+    .tech { font-size: 8.9pt; margin-top: 1.8pt; color: #1f2937; }
+    .tech strong { font-weight: 700; }
+    .skills-list p { display: flex; align-items: baseline; margin-bottom: 1.5pt; font-size: 9.3pt; }
+    .skills-list strong { width: 116pt; flex-shrink: 0; }
+    .summary { font-size: 9.3pt; color: #1f2937; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="name">TRAN ANH DUC</div>
+    <div class="headline">Intern / Fresher Backend Developer (.NET / C#)</div>
+    <div class="contact">
+      (+84) 914 370 300<span class="sep">|</span>
+      <a href="mailto:duc19092005d@gmail.com">duc19092005d@gmail.com</a><span class="sep">|</span>
+      <a href="https://github.com/duc19092005">github.com/duc19092005</a><span class="sep">|</span>
+      <a href="https://my-portfolio-psi-gold-30.vercel.app">my-portfolio-psi-gold-30.vercel.app</a>
+    </div>
+  </div>
+
+  <h2>Summary</h2>
+  <p class="summary">
+    Final-year Software Engineering student at HUFLIT (141/141 credits completed (100%), available full-time) focused on Backend Development with C# (.NET 8 / ASP.NET Core), TypeScript (NestJS), SQL Server, PostgreSQL, and Redis. Experienced in Clean Architecture REST APIs, distributed concurrency locking, caching, and automated testing.
+  </p>
+
+  <h2>Technical Skills</h2>
+  <div class="skills-list">
+    <p><strong>Languages:</strong> C#, TypeScript, SQL, Solidity</p>
+    <p><strong>Backend &amp; APIs:</strong> ASP.NET Core 8, Entity Framework Core, SignalR, Hangfire, gRPC, NestJS, RESTful API, JWT/RBAC</p>
+    <p><strong>Databases &amp; Caching:</strong> Microsoft SQL Server, PostgreSQL, Prisma ORM, Redis, Qdrant Vector DB</p>
+    <p><strong>DevOps &amp; Quality:</strong> Docker, Docker Compose, GitHub Actions CI/CD, Git, Jest, Hardhat, Clean Architecture</p>
+    <p><strong>Frontend:</strong> React, Next.js, Vite, Tailwind CSS, styled-components</p>
+  </div>
+
+  <h2>Projects</h2>
+  <div class="item">
+    <div class="row">
+      <div class="title">Galaxiad Cinema Core &amp; Management Platform | Backend &amp; Fullstack Developer</div>
+      <div class="date">02/2026 - 07/2026</div>
+    </div>
+    <div class="links">
+      <a href="https://github.com/duc19092005/galaxiad-cinema-core">GitHub: duc19092005/galaxiad-cinema-core</a> &nbsp;|&nbsp;
+      <a href="https://galaxiad-cinema-core-gamma.vercel.app/">Live Demo</a>
+    </div>
+    <ul>
+      <li>Solved concurrent seat double-booking by implementing distributed Redis TTL locks (<em>RedisLockService</em>/<em>SeatLockService</em>), SQL Server unique indexes, and SignalR real-time broadcasts (<em>CinemaHub</em>) on Clean Architecture ASP.NET Core 8 APIs with JWT, 6-role RBAC, and rate limiting.</li>
+      <li>Eliminated unpaid seat lockups and payment tampering by engineering 2-8 user group booking with live seat-lock renewal, VNPay HMAC callback signature/amount verification, and Hangfire scheduled jobs to auto-cancel unpaid orders.</li>
+      <li>Prevented AI inference from blocking core booking APIs by decoupling a Python FastAPI / LangChain (DeepSeek LLM) and Qdrant vector search service over gRPC (<em>ai_service.proto</em>), covered by SignalR integration tests, Docker Compose, and GitHub Actions CI/CD.</li>
+    </ul>
+    <div class="tech"><strong>Tech Stack:</strong> C# (.NET 8), ASP.NET Core, EF Core, SQL Server, Redis, SignalR, Hangfire, gRPC, VNPay, Docker, React</div>
+  </div>
+
+  <div class="item">
+    <div class="row">
+      <div class="title">Blockchain Clinical Records &amp; AI Audit System (Graduation Thesis) | Backend &amp; Blockchain Developer</div>
+      <div class="date">04/2026 - 08/2026</div>
+    </div>
+    <div class="links">
+      <a href="https://github.com/duc19092005/KLTN">GitHub: duc19092005/KLTN</a>
+    </div>
+    <ul>
+      <li>Prevented silent clinical and AI-diagnosis record tampering by building Clean Architecture NestJS 10 REST APIs with PostgreSQL audit triggers, <em>EntityIntegrityGuard</em>, biometric face step-up guards, and ACID Prisma transactions, verified by <strong>308/308 passing Jest unit tests (100%)</strong>.</li>
+      <li>Solved high on-chain gas costs and patient-privacy exposure (zero PII on-chain) by batching 1,000 logs into 1 Merkle Tree checkpoint on Solidity 0.8 (<em>AuditAnchor.sol</em>), cutting gas by <strong>99.87%</strong> (300k vs. 236.6M raw gas).</li>
+      <li>Solved slow audit verification and database corruption recovery by benchmarking Merkle Proof tamper detection (edit, deletion, reorder) in <strong>~5ms with 1 RPC call (57x-92x faster than raw scan)</strong> and automating encrypted IPFS self-healing recovery.</li>
+    </ul>
+    <div class="tech"><strong>Tech Stack:</strong> TypeScript, NestJS 10, PostgreSQL, Prisma, Solidity, Hardhat, ethers.js, IPFS, Jest, Docker</div>
+  </div>
+
+  <h2>Experience</h2>
+  <div class="item">
+    <div class="row">
+      <div class="title">Intern Developer - Bitelle Co., Ltd | District 8, Ho Chi Minh City</div>
+      <div class="date">10/2026 - Present</div>
+    </div>
+    <ul>
+      <li>Engineered end-to-end UI for two core fintech product modules (Fund Lookup &amp; Insurance Portfolio) using Next.js (SSR/CSR), TypeScript, and styled-components, matching Figma specs down to custom chart axes and interactive states.</li>
+      <li>Architected reusable custom hooks (pagination, dropdowns, image sliders), modular SVG icon systems, mock JSON APIs, and isolated multi-theme providers to support distinct brand styles cleanly.</li>
+      <li>Elevated cross-device UX (mobile to 2K/4K) and shipped zero-error builds through Git-based code reviews.</li>
+    </ul>
+    <div class="tech"><strong>Tech Stack:</strong> Next.js, React, TypeScript, styled-components, Git</div>
+  </div>
+
+  <h2>Education</h2>
+  <div class="item">
+    <div class="row">
+      <div class="title">Ho Chi Minh City University of Foreign Languages - Information Technology (HUFLIT)</div>
+      <div class="date">2023 - 2027</div>
+    </div>
+    <div class="row">
+      <div class="sub">Bachelor of Engineering in Software Engineering - Completed 141/141 credits (100%)</div>
+      <div class="date">Ho Chi Minh City, Vietnam</div>
+    </div>
+  </div>
+
+  <h2>Honors &amp; Language</h2>
+  <div class="item">
+    <div class="row">
+      <div class="title">3rd Place - Pione Hackathon 2025 | Team Dev Chicken HUFLIT</div>
+      <div class="date">12/2025</div>
+    </div>
+    <p style="font-size: 9pt; margin-top: 1pt;">
+      Built ERC-1155 Solidity smart contracts for Drug Supply-Chain Traceability (<a href="https://github.com/thuphamfintechtai/drug-traceability-contracts">GitHub</a> | <a href="https://bit.ly/3Unqxwa">Demo</a>).
+    </p>
+    <p style="font-size: 9pt; margin-top: 1.5pt;">
+      <strong>Language:</strong> English - IELTS 5.5 (Working Proficiency) | Vietnamese (Native)
+    </p>
+  </div>
+</body>
+</html>

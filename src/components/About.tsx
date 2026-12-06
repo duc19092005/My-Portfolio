@@ -4,25 +4,25 @@ import { useLanguage } from "../context/LanguageContext";
 import ScrollReveal from "./ScrollReveal";
 import SectionHeader from "./SectionHeader";
 
-const CREDITS_COMPLETED = 138;
+const CREDITS_COMPLETED = 141;
 const CREDITS_TOTAL = 141;
-const CREDITS_PERCENT = Number(((CREDITS_COMPLETED / CREDITS_TOTAL) * 100).toFixed(1));
+const CREDITS_PERCENT = Number(((CREDITS_COMPLETED / CREDITS_TOTAL) * 100).toFixed(0));
 
 const ABOUT_I18N = {
   vi: {
     progressLabel: "Tiến độ tín chỉ (HUFLIT)",
-    processing: "Đang hoàn thiện",
-    creditsValue: "138 / 141 tín chỉ",
+    completed: "Đã hoàn thành",
+    creditsValue: "141 / 141 tín chỉ",
   },
   en: {
     progressLabel: "Degree Credits Progress (HUFLIT)",
-    processing: "Processing",
-    creditsValue: "138 / 141 credits",
+    completed: "Completed",
+    creditsValue: "141 / 141 credits",
   },
   ru: {
     progressLabel: "Прогресс по кредитам (HUFLIT)",
-    processing: "В процессе",
-    creditsValue: "138 / 141 кредитов",
+    completed: "Завершено",
+    creditsValue: "141 / 141 кредитов",
   },
 } as const;
 
@@ -68,9 +68,9 @@ export default function About() {
                       {ABOUT_I18N[language].progressLabel}
                     </span>
                     <div className="flex items-center gap-2">
-                      <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold px-2 py-0.5 rounded bg-accent-soft text-accent border border-accent/30">
-                        <span className="h-1.5 w-1.5 rounded-full bg-accent animate-ping" />
-                        <span>{ABOUT_I18N[language].processing}</span>
+                      <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-500 border border-emerald-500/30">
+                        <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                        <span>{ABOUT_I18N[language].completed}</span>
                       </span>
                       <span className="font-mono text-xs font-extrabold text-fg tabular-nums">
                         {CREDITS_PERCENT}%
