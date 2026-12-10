@@ -12,17 +12,20 @@ const ABOUT_I18N = {
   vi: {
     progressLabel: "Tiến độ tín chỉ (HUFLIT)",
     completed: "Đã hoàn thành",
-    creditsValue: "141 / 141 tín chỉ",
+    creditsValue: "141 / 141 tín chỉ · GPA: 2.93 / 4.00",
+    coursework: "CSDL Phân tán 9.9 · Kiểm định PM 9.3 · TMĐT 8.6",
   },
   en: {
     progressLabel: "Degree Credits Progress (HUFLIT)",
     completed: "Completed",
-    creditsValue: "141 / 141 credits",
+    creditsValue: "141 / 141 credits · GPA: 2.93 / 4.00",
+    coursework: "Distributed DB 9.9 · SQA 9.3 · E-Commerce 8.6",
   },
   ru: {
     progressLabel: "Прогресс по кредитам (HUFLIT)",
     completed: "Завершено",
-    creditsValue: "141 / 141 кредитов",
+    creditsValue: "141 / 141 кредитов · GPA: 2.93 / 4.00",
+    coursework: "Распр. БД 9.9 · Качество ПО 9.3 · E-Commerce 8.6",
   },
 } as const;
 
@@ -88,9 +91,12 @@ export default function About() {
                     />
                   </div>
 
-                  <div className="flex items-center justify-between font-mono text-[11px] text-fg-subtle">
+                  <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-fg-subtle">
                     <span>{ABOUT_I18N[language].creditsValue}</span>
                     <span>HUFLIT (2023 - 2027)</span>
+                  </div>
+                  <div className="mt-2 pt-2 border-t border-border/70 font-mono text-[10px] text-accent">
+                    {ABOUT_I18N[language].coursework}
                   </div>
                 </div>
 

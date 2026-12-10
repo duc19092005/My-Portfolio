@@ -430,63 +430,23 @@ export const SECONDARY_REPOS: SecondaryRepo[] = [
     tech: ["NestJS 11", "Bloom Filter", "AES-256", "PostgreSQL", "Next.js 16", "Docker"],
   },
   {
-    name: "Chat-application-design-pattern",
-    code: "REPO-04",
-    language: "TypeScript",
-    url: "https://github.com/duc19092005/Chat-application-design-pattern",
-    badge: { vi: "Design Patterns", en: "Design Patterns", ru: "Паттерны проектирования" },
-    vi: {
-      title: "Real-Time Chat & Software Design Patterns",
-      desc: "Ứng dụng chat thời gian thực xây dựng trên NestJS, áp dụng các Design Pattern chuẩn mực để tách lớp và mở rộng module.",
-    },
-    en: {
-      title: "Real-Time Chat & Software Design Patterns",
-      desc: "Real-time messaging backend in NestJS applying classic software design patterns for clean decoupling and extensibility.",
-    },
-    ru: {
-      title: "Real-Time Chat & Software Design Patterns",
-      desc: "Бэкенд чата реального времени на NestJS с применением классических паттернов проектирования для модульности и масштабирования.",
-    },
-    tech: ["NestJS", "TypeScript", "WebSocket", "Design Patterns"],
-  },
-  {
     name: "drug-traceability-contracts",
-    code: "REPO-05",
+    code: "REPO-04",
     language: "Solidity",
     url: "https://github.com/thuphamfintechtai/drug-traceability-contracts",
     badge: { vi: "Giải Ba Hackathon 2025", en: "3rd Place Hackathon", ru: "3-е место Хакатон 2025" },
     vi: {
       title: "Truy Xuất Nguồn Gốc Dược Phẩm (ERC-1155)",
-      desc: "Smart Contract Solidity (ERC-1155) đạt Giải Ba Pione Hackathon 2025, theo dõi lô thuốc minh bạch trên chuỗi cung ứng.",
+      desc: "Smart Contract Solidity (ERC-1155) đạt Giải Ba Pione Dream Hackathon AI & Blockchain 2025, theo dõi lô thuốc minh bạch trên chuỗi cung ứng.",
     },
     en: {
       title: "Drug Supply-Chain Traceability (ERC-1155)",
-      desc: "3rd-place Pione Hackathon 2025 Solidity smart contracts (ERC-1155) for verifiable pharmaceutical batch tracking.",
+      desc: "3rd-place Pione Dream Hackathon AI & Blockchain 2025 Solidity smart contracts (ERC-1155) for verifiable pharmaceutical batch tracking.",
     },
     ru: {
       title: "Отслеживание фармацевтики (ERC-1155)",
-      desc: "Смарт-контракты Solidity (ERC-1155), занявшие 3-е место на Pione Hackathon 2025 для прозрачного контроля партий лекарств.",
+      desc: "Смарт-контракты Solidity (ERC-1155), занявшие 3-е место на Pione Dream Hackathon AI & Blockchain 2025 для контроля партий лекарств.",
     },
     tech: ["Solidity 0.8", "Hardhat", "ERC-1155", "OpenZeppelin", "Ethers.js"],
-  },
-  {
-    name: "LearnNextJS",
-    code: "REPO-06",
-    language: "TypeScript",
-    url: "https://github.com/duc19092005/LearnNextJS",
-    badge: { vi: "Frontend Lab", en: "Frontend Lab", ru: "Frontend-лаборатория" },
-    vi: {
-      title: "Next.js App Router & SSR Lab",
-      desc: "Dự án thực hành Next.js App Router, Server Components, routing và tối ưu hiệu năng giao diện hiện đại.",
-    },
-    en: {
-      title: "Next.js App Router & SSR Lab",
-      desc: "Hands-on exploration of Next.js App Router, Server Components, modern routing, and frontend performance.",
-    },
-    ru: {
-      title: "Next.js App Router & SSR Lab",
-      desc: "Практический проект по Next.js App Router, Server Components, маршрутизации и оптимизации производительности.",
-    },
-    tech: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
   },
 ];
