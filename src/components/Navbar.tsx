@@ -124,12 +124,9 @@ export default function Navbar() {
         <a
           href="#hero"
           onClick={(e) => handleLinkClick(e, "#hero")}
-          className="font-mono text-sm font-bold text-fg flex items-center gap-2 hover:text-accent transition-colors group"
+          className="font-sans text-base font-bold tracking-tight text-fg hover:opacity-80 transition-opacity"
         >
-          <span className="text-accent group-hover:-translate-x-0.5 transition-transform">
-            ~
-          </span>
-          <span className="tracking-wider">/dev</span>
+          Duc Tran<span className="text-accent">.</span>
         </a>
 
         {/* Center Nav Links */}
@@ -153,26 +150,13 @@ export default function Navbar() {
         </div>
 
         {/* Right Action Buttons */}
-        <div className="hidden md:flex items-center gap-3">
-          {/* CV Direct Button */}
-          <a
-            href="/cv/TranAnhDuc_Software_Engineer.pdf"
-            target="_blank"
-            rel="noreferrer"
-            className="flex items-center gap-1.5 font-mono text-xs text-fg-muted hover:text-accent px-3 py-2 border border-border rounded-md bg-bg-elevated/60 hover:border-accent/40 transition-all duration-200"
-            aria-label="Download CV"
-            download="TranAnhDuc_Software_Engineer.pdf"
-          >
-            <FileText size={14} className="text-accent" />
-            <span>CV</span>
-          </a>
-
+        <div className="hidden md:flex items-center gap-2.5">
           {/* Theme Toggle */}
           <button
             type="button"
             onClick={toggleTheme}
             aria-label={theme === "dark" ? t.nav.themeLight : t.nav.themeDark}
-            className="flex items-center justify-center w-9 h-9 border border-border bg-bg-elevated/50 text-fg-muted hover:text-accent hover:border-accent/40 rounded-md transition-colors active:scale-95 cursor-pointer"
+            className="flex items-center justify-center w-9 h-9 border border-border bg-bg-elevated/50 text-fg-muted hover:text-accent hover:border-border-strong rounded-md transition-colors cursor-pointer"
           >
             {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
           </button>
@@ -181,7 +165,7 @@ export default function Navbar() {
           <div className="relative" ref={dropdownRef}>
             <button
               onClick={() => setIsDropdownOpen(!isDropdownOpen)}
-              className="flex items-center gap-2 font-mono text-xs text-fg-muted hover:text-accent transition-colors uppercase border border-border bg-bg-elevated/50 px-3 py-2 rounded-md cursor-pointer select-none active:scale-95"
+              className="flex items-center gap-2 font-mono text-xs text-fg-muted hover:text-fg transition-colors uppercase border border-border bg-bg-elevated/50 px-3 py-2 rounded-md cursor-pointer select-none"
             >
               <FlagIcon lang={language} />
               <span>{LANG_META[language].short}</span>
@@ -229,14 +213,17 @@ export default function Navbar() {
             </AnimatePresence>
           </div>
 
-          {/* Get in touch */}
+          {/* Primary Action: CV */}
           <a
-            href="#contact"
-            onClick={(e) => handleLinkClick(e, "#contact")}
-            className="flex items-center gap-2 font-mono text-xs text-accent px-4 py-2 border border-accent/30 rounded-md bg-accent-soft hover:bg-accent hover:text-accent-fg transition-all duration-200 active:scale-95 font-semibold"
+            href="/cv/TranAnhDuc_Software_Engineer.pdf"
+            target="_blank"
+            rel="noreferrer"
+            download="TranAnhDuc_Software_Engineer.pdf"
+            className="flex items-center gap-1.5 font-mono text-xs text-accent px-3.5 py-2 border border-accent/35 rounded-md bg-accent-soft hover:bg-accent hover:text-accent-fg transition-all duration-200 font-semibold"
+            aria-label="Download CV"
           >
-            <MessageSquare size={13} />
-            <span>{t.nav.btnContact}</span>
+            <FileText size={14} />
+            <span>{t.nav.btnCV || "CV (PDF)"}</span>
           </a>
         </div>
 

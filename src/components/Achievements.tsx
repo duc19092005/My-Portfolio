@@ -58,10 +58,25 @@ export default function Achievements() {
   const { language } = useLanguage();
   const copy = ACHIEVEMENTS_I18N[language];
 
+  const items = [
+    {
+      key: "hackathon",
+      icon: IconTrophy,
+      accentClass: "text-accent",
+      ...copy.hackathon,
+    },
+    {
+      key: "paper",
+      icon: IconBook,
+      accentClass: "text-emerald-600 dark:text-emerald-400",
+      ...copy.paper,
+    },
+  ];
+
   return (
     <section
       id="achievements"
-      className="py-24 bg-transparent relative snap-start scroll-mt-[88px] transition-colors duration-300"
+      className="py-16 md:py-20 bg-transparent border-b border-border/70 scroll-mt-20 transition-colors duration-300"
     >
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         <SectionHeader
@@ -70,56 +85,39 @@ export default function Achievements() {
           title={copy.sectionTitle}
         />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
-          <ScrollReveal>
-            <div className="h-full p-7 md:p-9 border border-border bg-bg-elevated/90 rounded-xl hover:border-border-strong transition-all duration-300 shadow-xs flex flex-col justify-between">
-              <div>
-                <div className="flex items-center justify-between gap-3 mb-5">
-                  <div className="w-11 h-11 rounded-lg border border-accent/30 bg-accent-soft flex items-center justify-center text-accent shrink-0">
-                    <IconTrophy size={21} />
+        <div className="divide-y divide-border border-y border-border">
+          {items.map((item, idx) => {
+            const Icon = item.icon;
+            return (
+              <ScrollReveal key={item.key} delay={idx * 0.06}>
+                <div className="py-6 md:py-7 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-baseline">
+                  <div className="md:col-span-4 flex items-start gap-2.5">
+                    <Icon
+                      size={17}
+                      className={`${item.accentClass} shrink-0 mt-0.5`}
+                    />
+                    <span className="font-mono text-xs text-fg-subtle leading-relaxed">
+                      {item.badge}
+                    </span>
                   </div>
-                  <span className="font-mono text-[10px] text-accent px-2.5 py-1 rounded bg-accent-soft border border-accent/25 font-semibold">
-                    {copy.hackathon.badge}
-                  </span>
-                </div>
 
-                <h3 className="font-sans text-xl md:text-2xl font-extrabold text-fg mb-1.5 tracking-tight">
-                  {copy.hackathon.title}
-                </h3>
-                <h4 className="font-mono text-xs text-accent font-bold mb-3 uppercase tracking-wide">
-                  {copy.hackathon.subtitle}
-                </h4>
-                <p className="font-sans text-xs sm:text-sm text-fg-muted leading-relaxed">
-                  {copy.hackathon.desc}
-                </p>
-              </div>
-            </div>
-          </ScrollReveal>
-
-          <ScrollReveal delay={0.08}>
-            <div className="h-full p-7 md:p-9 border border-border bg-bg-elevated/90 rounded-xl hover:border-border-strong transition-all duration-300 shadow-xs flex flex-col justify-between">
-              <div>
-                <div className="flex items-center justify-between gap-3 mb-5">
-                  <div className="w-11 h-11 rounded-lg border border-emerald-500/30 bg-emerald-500/10 flex items-center justify-center text-emerald-500 shrink-0">
-                    <IconBook size={21} />
+                  <div className="md:col-span-8">
+                    <h3 className="font-sans text-lg sm:text-xl font-bold text-fg tracking-tight">
+                      {item.title}
+                    </h3>
+                    <p
+                      className={`font-mono text-xs font-medium mt-1 mb-2 ${item.accentClass}`}
+                    >
+                      {item.subtitle}
+                    </p>
+                    <p className="font-sans text-xs sm:text-sm text-fg-muted leading-relaxed max-w-2xl">
+                      {item.desc}
+                    </p>
                   </div>
-                  <span className="font-mono text-[10px] text-emerald-500 px-2.5 py-1 rounded bg-emerald-500/10 border border-emerald-500/25 font-semibold">
-                    {copy.paper.badge}
-                  </span>
                 </div>
-
-                <h3 className="font-sans text-xl md:text-2xl font-extrabold text-fg mb-1.5 tracking-tight">
-                  {copy.paper.title}
-                </h3>
-                <h4 className="font-mono text-xs text-emerald-500 font-bold mb-3 uppercase tracking-wide">
-                  {copy.paper.subtitle}
-                </h4>
-                <p className="font-sans text-xs sm:text-sm text-fg-muted leading-relaxed">
-                  {copy.paper.desc}
-                </p>
-              </div>
-            </div>
-          </ScrollReveal>
+              </ScrollReveal>
+            );
+          })}
         </div>
       </div>
     </section>

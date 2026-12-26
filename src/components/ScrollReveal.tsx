@@ -7,7 +7,7 @@ interface ScrollRevealProps {
   delay?: number;
 }
 
-/** Simple opacity fade when section enters / leaves the viewport */
+/** Subtle one-time reveal so sections never stay stuck invisible on manual scroll */
 export default function ScrollReveal({
   children,
   className = "",
@@ -22,11 +22,11 @@ export default function ScrollReveal({
   return (
     <motion.div
       className={className}
-      initial={{ opacity: 0, y: 20 }}
+      initial={{ opacity: 0, y: 12 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: false, amount: 0.18, margin: "0px 0px -40px 0px" }}
+      viewport={{ once: true, amount: "some" }}
       transition={{
-        duration: 0.55,
+        duration: 0.45,
         delay,
         ease: [0.22, 1, 0.36, 1],
       }}
